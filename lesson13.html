@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13차시 · k의 선택과 이상치 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">13차시 · 군집 트랙 (★핵심)</span>
+  <h1>점수가 <span class="a">정답을 주지 않는다</span></h1>
+  <div class="under"></div>
+  <div class="quote">
+    <div class="q">“모든 모델은 틀렸다. 다만 몇몇은 쓸모가 있다.”</div>
+    <span class="by">조지 박스 · “All models are wrong, but some are useful.” (1976)</span>
+  </div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 만드는 것</div>
+    <ul>
+      <li><b>k 비교표</b> — 나라를 몇 묶음으로 나눌지 후보를 나란히 두고, 점수와 묶음 크기를 견주어 내가 고른 k와 그 이유를 적는 판단 기록</li>
+    </ul>
+  </div>
+
+  <h2>0. 지난 시간에 남긴 두 질문</h2>
+  <ul>
+    <li>지난 시간, 전원 믹스 다섯 값으로 195개국을 <b>4묶음</b>으로 나눴어요. 실루엣은 <b>0.49</b>였습니다.</li>
+    <li>그때 두 질문이 남았습니다. ① <b>왜 하필 4묶음일까요?</b> ② <b>부탄처럼 한 전원만 100%인 나라는 어떻게 다뤄야 할까요?</b></li>
+    <li>오늘은 이 두 질문에 정규화 이야기를 더해, 사람이 판단해야 하는 세 자리를 하나씩 확인합니다.</li>
+  </ul>
+
+  <h2>1. k에는 정답이 없다</h2>
+  <p>묶음 수 <b>k</b>는 사람이 정합니다. k를 바꾸면 점수도 결과도 달라져요. 2묶음부터 5묶음까지 나란히 두고, 실루엣 점수와 묶음 크기를 견주어 봅니다.</p>
+
+  <div class="codewrap prompt"><span class="label">① 샘플 프롬프트</span><pre>지난번 나라 군집 앱을 이어서 고쳐 줘.
+- 전원 믹스 다섯 값(태양광·풍력·수력·원자력·화석 비중)을 그대로 쓰되,
+  먼저 다섯 값의 크기를 서로 맞춰 줘.
+- 그다음 나라를 2묶음부터 5묶음까지 각각 나눠서,
+  실루엣 점수와 묶음별 나라 수를 나란히 표로 보여 줘.
+- 점수가 가장 높은 묶음 수가 몇인지도 알려 줘.</pre></div>
+
+  <div class="codewrap code"><span class="label">② AI가 준 코드 예시</span><pre>import streamlit as st
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+ENERGY = "https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv"
+c = pd.read_csv(ENERGY)
+
+sh = ["solar_pct", "wind_pct", "hydro_pct", "nuclear_pct", "fossil_pct"]
+g = c.dropna(subset=sh)
+X = StandardScaler().fit_transform(g[sh])   # 다섯 값의 크기를 서로 맞춤
+
+st.subheader("k를 바꿔 가며 비교")
+for k in [2, 3, 4, 5]:
+    labels = KMeans(n_clusters=k, random_state=42, n_init=10).fit_predict(X)
+    score = silhouette_score(X, labels)
+    sizes = pd.Series(labels).value_counts().sort_index().tolist()
+    st.write(f"k={k} · 실루엣 {score:.2f} · 묶음 크기 {sizes}")</pre></div>
+
+  <div class="callout check">
+    <div class="h">✔️ 실행하면 이렇게 나온다</div>
+    <ul>
+      <li>k=2 · 실루엣 <b>0.39</b> · 묶음 크기 [118, 72]</li>
+      <li>k=3 · 실루엣 <b>0.45</b> · 묶음 크기 [49, 36, 105]</li>
+      <li>k=4 · 실루엣 <b>0.49</b> · 묶음 크기 [48, 107, 21, 14] ← 점수가 가장 높다</li>
+      <li>k=5 · 실루엣 <b>0.48</b> · 묶음 크기 [13, 21, 94, 48, 14]</li>
+    </ul>
+  </div>
+  <div class="callout warn">
+    <div class="h">⚠️ 점수가 가장 높다고 그게 정답은 아니다</div>
+    <ul>
+      <li>여기서는 점수가 가장 높은 <b>k=4</b>가 다음 시간에 이름 붙이기에도 알맞아요. 점수와 해석이 마침 같은 곳을 가리켰습니다.</li>
+      <li>그래도 조심할 점이 있어요. k=4는 0.49, k=5는 0.48로 <b>차이가 아주 작습니다.</b> 점수가 "4가 정답"이라고 못 박아 주는 게 아니에요.</li>
+      <li>실루엣은 <b>얼마나 잘 갈렸는지</b>를 재는 참고 지표일 뿐, <b>진짜 유형이 몇 개인지</b>를 알려 주는 정답표가 아닙니다. 점수와 해석을 함께 보고 <b>사람이 고릅니다.</b></li>
+    </ul>
+  </div>
+
+  <h2>2. 한 전원만 쓰는 나라 — 이상치</h2>
+  <ul>
+    <li>부탄은 전기의 <b>100%</b>를 수력에서 얻어요. 파라과이도 수력 <b>99.4%</b>입니다. 반대편에는 화석 <b>100%</b>인 나라도 여럿 있어요.</li>
+    <li>이런 <b>단일 전원국</b>은 다섯 값 중 하나가 100에 붙고 나머지는 0입니다. 믹스 공간의 맨 구석에 홀로 떨어져 있는 <b>이상치</b>예요.</li>
+    <li>구석에 있는 점 하나는 묶음의 중심을 자기 쪽으로 끌어당깁니다. 회귀에서 튀는 점 하나가 직선을 당기던 것과 같은 일이 군집에서도 일어나요.</li>
+  </ul>
+  <div class="callout tip">
+    <div class="h">💡 이상치를 어떻게 다룰까</div>
+    <ul>
+      <li>지울 수도 있어요. 다만 지우기 전에 <b>왜 구석에 있는지</b> 먼저 알아야 합니다.</li>
+      <li>부탄은 오류가 아니라 <b>정말로</b> 수력에만 기댄 나라예요. 잘못된 값이 아니라 실제 극단값입니다.</li>
+      <li>"튀니까 뺐다"가 아니라 "이 나라는 성격이 아주 달라 다른 나라와 같이 묶기 어렵다"가 정당한 이유예요. 4차시 전처리와 같은 태도입니다.</li>
+    </ul>
+  </div>
+
+  <h2>3. 무엇으로 재느냐가 결과를 바꾼다 (★)</h2>
+  <p>①의 코드에서 다섯 값의 크기를 먼저 맞췄어요(정규화). 이 한 줄을 빼면 어떻게 될까요? 껐다 켜서 직접 비교해 봅니다.</p>
+
+  <div class="codewrap prompt"><span class="label">③ 프롬프트 개선 예시</span><pre>이번엔 크기 맞추기(정규화)를 껐다 켜서 비교해 줘.
+- 다섯 값의 크기를 맞추지 않고 그대로 4묶음으로 나눈 결과와,
+  크기를 맞춘 뒤 4묶음으로 나눈 결과를 나란히 보여 줘.
+- 두 경우의 묶음 크기가 어떻게 달라지는지,
+  그리고 원자력 비중이 큰 나라들이 한 묶음으로 모이는지 알려 줘.</pre></div>
+
+  <div class="codewrap code"><span class="label">② AI가 준 코드 예시</span><pre># g, sh 는 위와 같음. 크기를 맞추지 않은 원본과 맞춘 것을 각각 넣어 본다
+labels_raw = KMeans(n_clusters=4, random_state=42, n_init=10).fit_predict(g[sh])
+labels_std = KMeans(n_clusters=4, random_state=42, n_init=10).fit_predict(X)
+
+st.write("정규화 없이 :", pd.Series(labels_raw).value_counts().sort_index().tolist())
+st.write("정규화 하고 :", pd.Series(labels_std).value_counts().sort_index().tolist())</pre></div>
+
+  <div class="callout check">
+    <div class="h">✔️ 실행하면 이렇게 나온다</div>
+    <ul>
+      <li>정규화 없이 : 묶음 크기 [79, 47, 44, 20]</li>
+      <li>정규화 하고 : 묶음 크기 [48, 107, 21, 14]</li>
+      <li>다섯 값 중 <b>화석과 수력은 0부터 100까지 폭넓게 퍼져 있고</b>, 태양광·풍력·원자력은 대체로 작은 범위 안에 있어요. 크기를 안 맞추면 폭이 넓은 화석·수력이 결과를 지배합니다.</li>
+      <li>크기를 맞추면 원자력 비중이 큰 나라들이 <b>14개국짜리 한 묶음</b>으로 또렷하게 드러나요. 정규화가 없으면 이 작은 유형이 큰 유형에 흡수돼 사라집니다.</li>
+    </ul>
+  </div>
+  <div class="callout warn">
+    <div class="h">⚠️ 무엇을 기준으로 재느냐가 결과를 정한다</div>
+    <ul>
+      <li>같은 데이터, 같은 k인데 <b>재는 방법</b>만 바꿔도 묶음이 달라졌어요.</li>
+      <li>"다섯 전원을 똑같은 무게로 볼까"는 <b>사람이 던지는 질문</b>입니다. 컴퓨터는 시킨 대로 잴 뿐이에요.</li>
+    </ul>
+  </div>
+
+  <h2>4. 오늘의 정리 — 사람이 판단하는 세 자리</h2>
+  <table class="daymap">
+    <thead><tr><th>확인할 자리</th><th>무엇이 달라지나</th><th>사람이 할 판단</th></tr></thead>
+    <tbody>
+      <tr><td><b>k의 선택</b></td><td>k=4가 0.49로 가장 높지만 k=5(0.48)와 종이 한 장 차이</td><td>점수와 해석을 함께 보고 고르기</td></tr>
+      <tr><td><b>이상치</b></td><td>부탄·파라과이 같은 단일 전원국이 구석에 홀로</td><td>왜 극단인지 알고 다룰지 정하기</td></tr>
+      <tr><td><b>정규화</b></td><td>크기를 안 맞추면 화석·수력이 결과를 지배</td><td>무엇으로 잴지 질문 세우기</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip">
+    <div class="h">💡 허탈하지 않다</div>
+    <ul>
+      <li>"점수가 정답을 주지 않는다"는 건 아무렇게나 해도 된다는 뜻이 아니에요.</li>
+      <li>점수가 대신 정해 주지 않기에 <b>사람의 판단이 필요합니다.</b> 다음 시간, 그 판단으로 네 묶음에 <b>이름</b>을 붙여요.</li>
+    </ul>
+  </div>
+
+  <div class="callout mini">
+    <div class="h">📝 수행 과제 — k 비교표</div>
+    <ul>
+      <li>k=2~5의 <b>실루엣 점수와 묶음 크기</b>를 표로 적어요.</li>
+      <li><b>어느 k를 고를지</b>와 그 이유(점수 근거 + 해석 근거)를 두세 줄로 씁니다.</li>
+      <li>부탄이 왜 이상치인지, 정규화가 왜 필요한지 각각 한 줄씩 적어요.</li>
+    </ul>
+  </div>
+
+  <h2>📚 오늘의 용어</h2>
+  <details class="glossary">
+    <summary>오늘 나온 낱말 5개 — 외울 필요 없습니다 · 잊으면 여기로</summary>
+    <div class="gin">
+    <table class="glossary-table">
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="term">k (묶음 수)</td><td>k-means에서 몇 묶음으로 나눌지 사람이 정하는 값. 절대 정답은 없음</td></tr>
+      <tr><td class="term">실루엣 점수</td><td>묶음이 얼마나 잘 갈렸는지 재는 참고 지표. 진짜 유형 수를 알려 주지는 않음</td></tr>
+      <tr><td class="term">이상치</td><td>다른 것과 너무 달라 구석에 홀로 떨어진 값. 여기선 한 전원만 쓰는 나라</td></tr>
+      <tr><td class="term">단일 전원국</td><td>전기를 거의 한 전원(수력·화석 등)에서만 얻는 나라. 부탄·파라과이 등</td></tr>
+      <tr><td class="term">정규화</td><td>여러 값의 크기를 서로 맞추는 것. 폭이 큰 값이 결과를 지배하지 않게 함</td></tr>
+    </table>
+    <p class="glossary-more"><a href="glossary.html">📚 전체 용어사전 보기 →</a></p>
+    </div>
+  </details>
+
+  <h2>🎒 오늘의 체크 & 링크</h2>
+  <ul class="checklist">
+    <li>k를 바꾸면 점수와 결과가 달라진다는 걸 직접 봤다</li>
+    <li>k=4가 최고점이어도 k=5와 차이가 작다는 걸 확인했다</li>
+    <li>부탄 같은 단일 전원국이 왜 이상치인지 설명할 수 있다</li>
+    <li>정규화를 빼면 화석·수력이 결과를 지배한다는 걸 확인했다</li>
+    <li>k 비교표를 작성했다</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="lesson12.html"><div class="dir">← 이전</div><div class="tt">12차시 · 정답표 없이 비슷한 나라끼리</div></a>
+    <a class="next" href="lesson14.html"><div class="dir">다음 →</div><div class="tt">14차시 · 군집에 이름 붙이기와 배포</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

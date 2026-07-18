@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3차시 (교사용) · 시각화 · 산점도에서 튀는 점 발견 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👩‍🏫</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">👩‍🏫</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="../lesson03.html">학생용 3차시 ↗</a>
+  <span class="badge teacher">교사용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">3차시 · 교사용</span>
+  <h1>시각화 · 산점도에서 튀는 점 발견 — <span class="a">교사 진행안</span></h1>
+  <div class="under"></div>
+  <p class="lead">학생용 <a href="../lesson03.html">3차시 페이지 ↗</a>를 화면에 띄운 채 진행합니다.
+  여기에는 <b>시간표 · 멘트 · 예상 질문 · 예상 오류 · 이론 심화</b>를 덧댔습니다.</p>
+
+  <div class="callout say">
+    <div class="h">🎙️ 도입 멘트 — 숫자를 그림으로</div>
+    <p>“지난 시간엔 표의 첫 인상을 <b>숫자</b>로 잡았죠. 오늘은 그 숫자를 <b>그림</b>으로 바꿉니다. 도시 하나를 점 하나로 찍어서, <b>적도에서 떨어진 정도(절댓값 위도)</b>와 <b>일사량</b>의 관계를 봐요. 그리고 오늘의 진짜 목표는 그 산점도에서 <b>흐름에서 벗어난 점을 찾는 것</b>입니다.”</p>
+  </div>
+
+  <h2>⏱️ 50분 진행 시간표</h2>
+  <table class="timetable">
+    <tr><th>시간</th><th>블록</th><th>핵심</th></tr>
+    <tr><td>0~7′</td><td>복습·도입</td><td>요약통계 복습 · "이제 그림으로 보자" · 절댓값 위도는 이미 있는 열</td></tr>
+    <tr><td>7~30′</td><td>①②③ 실습</td><td>위도–일사량 산점도 → AI 그래프 읽기 → 추세선·튀는 점 강조 개선</td></tr>
+    <tr><td>30~45′</td><td>튀는 점 관찰 (모둠)</td><td>적도인데 낮은 퀴토 함께 찾기 · "왜 여기가 벗어났나" 토의</td></tr>
+    <tr><td>45~50′</td><td>정리 (이월 가능)</td><td>튀는 점 2곳 + 이유 추측 기록 (6차시 재료)</td></tr>
+  </table>
+  <div class="callout say">
+    <div class="h">🎙️ 튀는 점을 못 찾으면</div>
+    <p>학생이 벗어난 점을 못 찾으면 <b>가로축 왼쪽 끝(적도 근처)만 확대</b>해 보여 주세요. 대부분 4.6~5.8인데 <b>퀴토만 4.0</b>으로 아래에 떨어져 있습니다. 오늘 반드시 남길 산출물은 <b>튀는 점 2곳 + 이유 추측</b> — 정답이 아니어도 됩니다. 추측 자체가 6차시 잔차 이야기의 재료입니다.</p>
+  </div>
+
+  <h2>블록별 진행 노트</h2>
+
+  <h3>①②③ 실습 (7~30′)</h3>
+  <div class="callout theory">
+    <div class="h">📖 이론 심화 — 산점도는 관계를 보는 눈 · 절댓값의 밑그림 (지도서 2장 참고)</div>
+    <p>요약통계는 열 하나의 첫 인상만 줍니다. <b>두 값의 관계</b>는 산점도라야 보입니다. 가로축을 <b>절댓값 위도</b>로 둔 건 물리적 이유가 있습니다 — 햇빛의 세기는 태양이 하늘에 뜨는 각도로 정해지고, 그 각도는 <b>적도에서 떨어진 정도</b>에 좌우됩니다. 남위 35도든 북위 35도든 조건이 비슷해, 부호를 지워 한 축에 겹치면 관계가 또렷해집니다(4차시에서 학생이 직접 만듦). 다만 이 요약은 <b>고도·구름 같은 다른 변수를 숨깁니다</b> — 적도의 퀴토가 낮은 이유가 그것입니다(6차시 잔차로 이어짐). 시각화는 요약통계가 놓친 <b>위치</b> 정보를 되살리는 눈입니다. 지도서 2장은 그림의 구간·축 선택이 “요약이 감추는 것”과 같은 딜레마임을 다룹니다.</p>
+  </div>
+  <div class="callout err">
+    <div class="h">🧯 예상 오류 (실측 기반)</div>
+    <p><b>그래프가 안 뜸</b> → requirements에 <code>plotly</code>가 있는지, 또는 실습 환경에 설치됐는지 확인. 안 뜨면 선생님 예비 화면으로 대체. · <b>가로축을 원래 위도(부호 있는)로 그림</b> → 남반구가 음수라 점이 좌우로 흩어져 관계가 안 보임. <b>절댓값 위도(abs_latitude)</b> 열을 쓰라고 프롬프트에 다시. · <b>추세선을 넣었더니 방향이 헷갈림</b> → 절댓값 위도가 커질수록(적도에서 멀수록) 일사량은 <b>살짝 내려가는</b> 완만한 기울기가 정상. · <b>x축이 위도가 아니라 인덱스</b> → 가로축을 <b>절댓값 위도</b>로 명시.</p>
+  </div>
+
+  <h3>튀는 점 관찰 (30~45′)</h3>
+  <div class="callout say">
+    <div class="h">🎙️ 멘트 — 발견을 학생이 하게</div>
+    <p>“적도에 가까우면 햇빛이 셀 줄 알았죠? 그런데 <b>퀴토</b>를 보세요. 적도 바로 위(절댓값 위도 0.18)인데 일사량이 <b>4.0</b>이에요. 옆 도시들보다 낮죠. 왜일까요?” 답을 바로 주지 말고 모둠이 추측하게 합니다. 정리: <b>퀴토는 해발 2,850m 고산에 구름이 잦다.</b> “위도만으론 이 사정을 알 수 없다”가 오늘의 핵심이고, 6차시 잔차로 이어진다고 예고합니다.</p>
+  </div>
+  <div class="callout ask">
+    <div class="h">🙋 예상 질문</div>
+    <p><b>“퀴토는 데이터가 잘못된 거예요?”</b> → “아니에요. 4.0은 <b>정직한 실측값</b>이에요. 적도라고 다 센 게 아니라, <b>고도와 구름</b>이라는 다른 변수가 끼어든 거죠. 6차시에 이런 ‘위도가 설명 못 하는 몫’을 잔차로 다시 봅니다.” · <b>“그럼 위도로 일사량을 예측하는 게 의미 없어요?”</b> → “위도가 <b>절반은</b> 설명해요(R²=0.51). 완벽하진 않지만 큰 흐름은 맞아요. ‘어디까지 맞고 어디부터 안 맞나’를 아는 게 이 수업이에요.”</p>
+  </div>
+
+  <h3>정리 (45~50′ · 이월 가능)</h3>
+  <div class="callout say">
+    <div class="h">🎙️ 마무리 + 다음 차시 예고</div>
+    <p>“오늘 찾은 튀는 점 2곳과 <b>왜 그럴지 추측</b>을 적어 두세요. 다음 시간엔 오늘 편하게 쓴 <b>절댓값 위도 열이 어디서 왔는지</b>, 그리고 위성 데이터의 빈칸을 어떻게 정리하는지 직접 다룹니다. 힌트: ‘왜 절댓값을 쓰는가’.”</p>
+  </div>
+
+  <div class="callout tip">
+    <div class="h">🧾 생기부 관찰 지점</div>
+    <p><b>데이터 감식</b> — 완만한 흐름 속에서 “유난히 벗어난” 점(퀴토)을 스스로 찾아내고, 정답 이전에 고도·구름 같은 나름의 이유를 추측해 근거를 적은 학생을 채집.</p>
+  </div>
+
+  <h2>✅ 3차시 마무리 체크 (교사)</h2>
+  <ul class="checklist">
+    <li>전원 위도–일사량 산점도를 띄웠나? (안 뜨면 → 예비 화면)</li>
+    <li>적도인데 낮은 퀴토를 찾았나?</li>
+    <li>튀는 점 2곳 + 이유 추측을 기록했나? (6차시 재료)</li>
+    <li>"위도만으론 다 설명 못 한다"를 확인해 4차시·6차시로 다리를 놓았나?</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="lesson02.html"><div class="dir">← 이전</div><div class="tt">2차시 · 데이터 만나기 (교사용)</div></a>
+    <a class="next" href="lesson04.html"><div class="dir">다음 →</div><div class="tt">4차시 · 전처리 (교사용)</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 교사용 자료</footer>
+<script src="../assets/copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10차시 · 정확도만 보면 놓치는 것 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">10차시 · 분류 트랙 ② (★핵심)</span>
+  <h1>정확도만 보면 <span class="a">놓치는 것</span></h1>
+  <div class="under"></div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 확인하는 것</div>
+    <ul>
+      <li><b>세 각도 점검표</b> — 57.9%라는 숫자를 세 각도에서 따져 봅니다. 이 모델을 언제, 얼마나 믿을 수 있는지 확인합니다.</li>
+    </ul>
+  </div>
+
+  <h2>1. 확인 하나 — 아무것도 안 배워도 65.6%</h2>
+  <ul>
+    <li>레이블 나라 수: 재생 우세(예) 67 · 아님(아니오) 128 (합 195).</li>
+    <li>'아님'이 전체의 <b>128 ÷ 195 = 65.6%</b>입니다.</li>
+    <li>그러면 <b>무조건 '아님'으로만 찍는</b> 규칙 없는 모델도 정확도 65.6%입니다.</li>
+  </ul>
+  <div class="callout warn">
+    <div class="h">⚠️ 57.9%를 다시 보자</div>
+    <ul>
+      <li>기준선(전부 '아님')이 이미 65.6%인데, 우리 모델은 <b>57.9%로 오히려 낮습니다</b>.</li>
+      <li>규모(발전량·인구·1인당 수요)로 재생 여부를 맞히려 했지만, 아무 규칙 없이 많은 쪽만 찍는 것보다 <b>못했습니다</b>.</li>
+      <li>바꿔 말하면 <b>나라의 규모만으로는 재생 우세인지 아닌지 가리기 어렵습니다</b>. 큰 나라도 작은 나라도 재생 우세일 수 있기 때문입니다.</li>
+    </ul>
+  </div>
+  <div class="callout mini">
+    <div class="h">🔄 수치는 갱신된다</div>
+    <ul><li>데이터는 주기적으로 갱신됩니다. 나라 수·정확도·재현율은 <b>수업 당일 다시 확인</b>하세요. 이 교재 숫자는 준비 시점(2026-07-18) 실측입니다.</li></ul>
+  </div>
+
+  <h2>2. 확인 둘 — 정작 '재생 우세국'을 못 잡는다 (①②③)</h2>
+  <ul>
+    <li>정확도 하나로는 <b>어느 쪽을 못 맞히는지</b> 안 보입니다 → <b>혼동행렬</b>과 <b>재현율</b>로 들여다봅니다.</li>
+    <li>재현율 = 실제 '재생 우세' 나라 중에서 모델이 '재생 우세'라고 맞힌 비율입니다.</li>
+  </ul>
+  <div class="codewrap prompt"><span class="label">① 샘플 프롬프트</span><pre>지난 시간에 만든 재생 우세국 분류기를 이어서 분석해줘. 조건:
+
+- 재생 우세와 아님을 서로 얼마나 헷갈리는지 혼동행렬을 표로 그려줘.
+- 실제 재생 우세국 중에서 모델이 재생 우세라고 맞힌 비율(재현율)을
+  따로 계산해서 크게 보여줘.
+- 아무 규칙 없이 무조건 '아님'으로만 찍었을 때의 정확도(기준선)도
+  계산해서 내 모델 정확도와 나란히 비교해줘.</pre></div>
+  <ul>
+    <li>AI가 아래 <b>모습</b>의 코드를 줍니다 (똑같지 않아도 됩니다).</li>
+  </ul>
+  <div class="codewrap code"><span class="label">② AI가 준 코드 (예시)</span><pre>import streamlit as st
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import cross_val_predict
+from sklearn.metrics import confusion_matrix, recall_score
+
+url = "https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv"
+df = pd.read_csv(url)
+df = df.dropna(subset=["renewables_pct", "electricity_twh", "population"])
+df["target"] = (df["renewables_pct"] &gt;= 50).astype(int)
+
+feats = ["electricity_twh", "population", "demand_per_capita_kwh"]
+X = df[feats].fillna(df[feats].median())
+y = df["target"]
+
+# 번갈아 시험한 예측
+model = RandomForestClassifier(random_state=42)
+pred = cross_val_predict(model, X, y, cv=5)
+
+# 혼동행렬 — 재생 우세/아님을 서로 얼마나 헷갈리나
+st.subheader("혼동행렬 (세로=실제, 가로=예측)")
+cm = confusion_matrix(y, pred)
+st.dataframe(pd.DataFrame(cm, index=["실제 아님", "실제 우세"],
+                          columns=["예측 아님", "예측 우세"]))
+
+# 재현율 — 실제 재생 우세국을 얼마나 잡아냈나
+st.metric("재생 우세 재현율", f"{recall_score(y, pred):.3f}")
+
+# 기준선 — 무조건 '아님'으로만 찍기
+baseline = max(y.mean(), 1 - y.mean())
+st.metric("내 모델 정확도", f"{(pred == y).mean():.1%}")
+st.metric("전부 '아님'으로 찍기(기준선)", f"{baseline:.1%}")</pre></div>
+  <div class="callout warn">
+    <div class="h">⚠️ 재생 우세 재현율 = 0.254</div>
+    <ul>
+      <li>정작 우리가 궁금한 <b>재생 우세국</b> 67곳 중 모델이 재생 우세로 맞힌 건 약 <b>4분의 1(재현율 0.254)</b>뿐입니다.</li>
+      <li>모델이 자꾸 많은 쪽인 '아님'으로 기울기 때문입니다. 정확도가 높아 보여도 <b>정작 잡고 싶은 쪽을 놓치면</b> 그 정확도는 쓸모가 줄어듭니다.</li>
+    </ul>
+  </div>
+  <div class="codewrap improve"><span class="label">③ 프롬프트 개선 (예시)</span><pre>좋아! 이어서 고쳐줘.
+- 실제로는 재생 우세인데 '아님'으로 놓친 나라의 이름을 몇 개
+  나열해줘.
+- 재현율과 기준선 정확도를 나란히 크게 강조해서 보여줘.</pre></div>
+
+  <h2>3. 확인 셋 — 정답을 미리 본 건 아닌지 (레이블 누수)</h2>
+  <ul>
+    <li>데이터에는 <b>화석 점유율</b>(<code>fossil_pct</code>) 열이 있습니다. 이걸 특징에 넣으면 정확도가 <b>57.9% → 92.3%</b>로 크게 오릅니다.</li>
+    <li>수치만 보면 반갑지만, 정말 실력이 오른 것인지 <b>확인</b>이 필요합니다.</li>
+  </ul>
+  <div class="callout warn">
+    <div class="h">⚠️ 정답을 미리 본 건 아닌지 확인 — 레이블 누수</div>
+    <ul>
+      <li>재생 비율은 <b>바로 그 전원 믹스에서 나온 값</b>입니다. 화석·원자력·재생을 합치면 대체로 100%가 되니, 화석 점유율을 알려 주면 <b>재생 비율을 거의 알려 주는 셈</b>입니다.</li>
+      <li>즉 화석 점유율은 정답과 붙어 있는 값입니다. 이걸 특징으로 넣는 건 시험 전에 답안지를 <b>미리 보는 것</b>과 같습니다.</li>
+      <li>어떤 나라가 재생 우세인지 <b>미리 알고 싶은 상황</b>이라면, 이미 화석 점유율을 안다는 건 곧 답을 안다는 뜻이라 예측할 이유가 없습니다.</li>
+    </ul>
+  </div>
+
+  <h2>🔎 오늘의 발견 — 정확도만 보면 놓치는 세 가지</h2>
+  <div class="callout check">
+    <div class="h">✔️ 57.9%만 보면 놓치는 것</div>
+    <ul>
+      <li><b>하나</b> — '아님'만 찍어도 65.6%. 기준선을 보면 우리 모델 57.9%는 오히려 낮습니다. 규모만으로는 재생 여부를 가리기 어렵습니다.</li>
+      <li><b>둘</b> — 정작 재생 우세국은 4분의 3을 놓칩니다(재현율 0.254).</li>
+      <li><b>셋</b> — 화석 점유율을 넣으면 92.3%까지 오르지만, 그건 정답과 붙은 값을 미리 본 것(레이블 누수)입니다.</li>
+      <li>→ <b>정확도 한 숫자로 모델을 판단하지 않습니다.</b> 기준선과 비교하고, 무엇을 놓치는지, 반칙은 없는지까지 봅니다.</li>
+    </ul>
+  </div>
+
+  <h2>📚 오늘의 용어</h2>
+  <details class="glossary">
+    <summary>오늘 나온 낱말 — 외울 필요 없어요 · 잊으면 여기로</summary>
+    <div class="gin">
+    <table class="glossary-table">
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="term">기준선(baseline)</td><td>가장 흔한 답만 찍었을 때의 정확도 — 비교의 출발선</td></tr>
+      <tr><td class="term">혼동행렬</td><td>실제 값과 예측 값을 맞대어 무엇을 헷갈리는지 보는 표</td></tr>
+      <tr><td class="term">재현율</td><td>실제 그 쪽이었던 것 중 모델이 맞게 잡아낸 비율</td></tr>
+      <tr><td class="term">불균형 데이터</td><td>한 쪽이 유난히 많은 데이터 — 정확도가 부풀려짐</td></tr>
+      <tr><td class="term">레이블 누수</td><td>정답에서 파생된 정보를 특징에 넣어 점수를 부풀리는 반칙</td></tr>
+    </table>
+    <p class="glossary-more"><a href="glossary.html">📚 전체 용어사전 보기 →</a></p>
+    </div>
+  </details>
+
+  <h2>🎒 오늘의 체크</h2>
+  <ul class="checklist">
+    <li>기준선(전부 아님)이 65.6%임을 계산으로 확인했다</li>
+    <li>우리 모델 57.9%가 기준선보다 낮은 이유를 규모와 재생의 관계로 설명할 수 있다</li>
+    <li>재현율 0.254로 재생 우세국을 대부분 놓친다는 걸 읽었다</li>
+    <li>화석 점유율이 왜 레이블 누수인지 설명할 수 있다</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="lesson09.html"><div class="dir">← 이전</div><div class="tt">9차시 · 첫 분류 모델</div></a>
+    <a class="next" href="lesson11.html"><div class="dir">다음 →</div><div class="tt">11차시 · 배포 + 백테스트</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

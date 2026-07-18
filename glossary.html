@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용어사전 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">언제든 펼쳐 보는</span>
+  <h1>용어<span class="a">사전</span></h1>
+  <div class="under"></div>
+  <p class="lead">1~16차시 프롬프트와 수업에 나온 낱말 약 80개를 차시 순서로 모았습니다. <b>외울 필요는 없습니다</b> — 낯선 낱말이 나오면 그때 여기로 와서 찾으면 됩니다. 같은 낱말이 여러 차시에 나오면 처음 나온 차시에서만 정리합니다.</p>
+
+  <div class="make-banner">
+    <div class="t">🔎 차시 인덱스</div>
+    <p>원하는 차시로 바로 이동합니다.</p>
+    <p>
+      <a href="#l01">1차시</a> · <a href="#l02">2차시</a> · <a href="#l03">3차시</a> · <a href="#l04">4차시</a> ·
+      <a href="#l05">5차시</a> · <a href="#l06">6차시</a> · <a href="#l07">7차시</a> · <a href="#l08">8차시</a> ·
+      <a href="#l09">9차시</a> · <a href="#l10">10차시</a> · <a href="#l11">11차시</a> · <a href="#l12">12차시</a> ·
+      <a href="#l13">13차시</a> · <a href="#l14">14차시</a> · <a href="#l15">15차시</a> · <a href="#l16">16차시(선택)</a>
+    </p>
+  </div>
+
+  <h2 id="l01"><a href="lesson01.html">1차시 · 데이터 과학이란 · 질문 세우기</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">데이터 과학</td><td>데이터로 질문에 답하는 일</td></tr>
+    <tr><td class="term">바이브 코딩</td><td>코드는 AI가 짜고, 사람은 자연어로 주문하고 결과를 판단하는 방식</td></tr>
+    <tr><td class="term">①②③ 리듬</td><td>샘플 프롬프트 → AI가 준 코드 → 프롬프트 개선의 세 박자</td></tr>
+    <tr><td class="term">프롬프트</td><td>AI에게 시키는 자연어 주문 문장</td></tr>
+    <tr><td class="term">solar_by_latitude.csv</td><td>세계 36개 도시의 위도와 햇빛 세기(일사량)가 담긴 표 파일</td></tr>
+  </table>
+
+  <h2 id="l02"><a href="lesson02.html">2차시 · 데이터 만나기 · 표를 보는 눈</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">행 / 열</td><td>표의 가로 한 줄 / 세로 한 칸(도시가 행, 일사량이 열)</td></tr>
+    <tr><td class="term">일사량</td><td>땅에 쏟아지는 햇빛 에너지의 양 — 여기선 하루 1㎡ 기준</td></tr>
+    <tr><td class="term">kWh/m²/day</td><td>일사량의 단위 — 하루 동안 1㎡에 들어온 햇빛 에너지</td></tr>
+    <tr><td class="term">전원 믹스</td><td>전기를 어떤 발전원(태양광·풍력·수력·원자력·화석)으로 얼마씩 만드는지의 비율</td></tr>
+    <tr><td class="term">요약통계</td><td>개수·평균·최소·최대로 표의 첫 인상을 잡는 숫자</td></tr>
+    <tr><td class="term">판다스(pandas)</td><td>파이썬에서 표 데이터를 다루는 대표 도구</td></tr>
+  </table>
+
+  <h2 id="l03"><a href="lesson03.html">3차시 · 시각화 · 산점도에서 튀는 점 발견</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">산점도</td><td>점 하나로 한 대상을 찍어 두 값의 관계를 보는 그래프</td></tr>
+    <tr><td class="term">절댓값 위도</td><td>적도에서 떨어진 정도 — 남·북을 가리지 않고 거리만 남긴 위도</td></tr>
+    <tr><td class="term">추세선</td><td>점들의 전체 흐름을 한 줄로 요약해 보여 주는 선</td></tr>
+    <tr><td class="term">plotly(플롯리)</td><td>마우스를 올리면 값이 뜨는 그래프를 그리는 도구</td></tr>
+    <tr><td class="term">튀는 점(예고)</td><td>전체 흐름에서 유난히 벗어난 점 — 정체는 뒤 차시에</td></tr>
+  </table>
+
+  <h2 id="l04"><a href="lesson04.html">4차시 · 전처리 · 절댓값을 쓰는 까닭</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">전처리</td><td>분석 전에 데이터를 믿을 수 있게 고르고 다듬는 일</td></tr>
+    <tr><td class="term">결측</td><td>값이 비어 있는 것 — 위성이 못 읽은 날은 -999로 남기도 함</td></tr>
+    <tr><td class="term">-999(결측 표시)</td><td>숫자 대신 "값 없음"을 나타내려고 넣은 특별한 표시. 진짜 값이 아님</td></tr>
+    <tr><td class="term">절댓값</td><td>부호를 뗀 크기 — 위도의 남·북을 지우고 적도에서 떨어진 거리만 남김</td></tr>
+    <tr><td class="term">변환</td><td>값의 뜻은 지키면서 계산하기 좋은 형태로 바꾸는 일(위도 → 절댓값 위도)</td></tr>
+    <tr><td class="term">열 정리</td><td>분석에 쓸 열만 남기고 나머지를 덜어 내는 일</td></tr>
+  </table>
+
+  <h2 id="l05"><a href="lesson05.html">5차시 · 모델링 — 직선을 긋다</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">회귀</td><td>점들 사이로 가장 잘 맞는 직선을 그어 숫자를 예측하는 방법</td></tr>
+    <tr><td class="term">선형회귀</td><td>직선 하나로 관계를 나타내는 가장 기본적인 회귀</td></tr>
+    <tr><td class="term">학습(model.fit)</td><td>데이터를 보고 가장 잘 맞는 직선을 컴퓨터가 스스로 찾는 과정</td></tr>
+    <tr><td class="term">기울기</td><td>직선이 얼마나 가파른지 — 여기선 '절댓값 위도가 1도 오를 때 일사량이 얼마나 주는가'(약 -0.046)</td></tr>
+    <tr><td class="term">예측(model.predict)</td><td>학습한 직선에 새 위도를 넣어 일사량을 뽑는 일</td></tr>
+    <tr><td class="term">외삽</td><td>데이터가 없는 범위까지 직선을 늘여 예측하는 것 — 조심</td></tr>
+  </table>
+
+  <h2 id="l06"><a href="lesson06.html">6차시 · 평가와 한계 — 언제 믿을 수 있나</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">R²(결정계수)</td><td>직선이 데이터를 얼마나 잘 설명하는지 나타내는 0~1 점수(여기선 0.51)</td></tr>
+    <tr><td class="term">잔차</td><td>실제 일사량과 직선 예측의 차이 — 직선이 설명하지 못한 몫</td></tr>
+    <tr><td class="term">설명력</td><td>위도가 일사량 변동의 몇 %를 설명하는가(약 51%)</td></tr>
+    <tr><td class="term">숨은 변수</td><td>위도만으로 잡히지 않는 요인(구름·고도) — 퀴토·마나우스가 그 예</td></tr>
+  </table>
+
+  <h2 id="l07"><a href="lesson07.html">7차시 · 배포 — 내 예측기를 인터넷에</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">배포</td><td>내 앱을 인터넷에 올려 누구나 주소로 열 수 있게 하는 일</td></tr>
+    <tr><td class="term">깃허브(GitHub)</td><td>코드 파일을 올려 두고 관리하는 온라인 저장소</td></tr>
+    <tr><td class="term">저장소·브랜치</td><td>깃허브에서 프로젝트를 담는 공간과 그 안의 작업 갈래</td></tr>
+    <tr><td class="term">requirements.txt</td><td>앱에 필요한 라이브러리 이름을 적어 두는 목록 파일</td></tr>
+    <tr><td class="term">배포 URL</td><td>배포된 앱의 인터넷 주소(streamlit.app으로 끝남)</td></tr>
+  </table>
+
+  <h2 id="l08"><a href="lesson08.html">8차시 · 정리 — 잠재량과 실제 발전</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">상관</td><td>두 값이 함께 오르내리는 관계 — 원인 여부는 알 수 없음</td></tr>
+    <tr><td class="term">인과</td><td>하나가 다른 하나의 원인이 되는 관계 — 따로 밝혀야 함</td></tr>
+    <tr><td class="term">잠재량</td><td>자연 조건상 가능한 발전 가능성(햇빛이 강한 정도)</td></tr>
+    <tr><td class="term">실제 발전량</td><td>실제로 만들어 낸 전기의 양 — 정책·설비가 좌우</td></tr>
+    <tr><td class="term">정책·설비 변수</td><td>잠재량을 실제 발전으로 바꾸는 사람의 선택</td></tr>
+  </table>
+
+  <h2 id="l09"><a href="lesson09.html">9차시 · 재생 우세국 · 첫 분류 모델</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">분류</td><td>정해진 몇 개의 범주 중 하나로 맞히는 일</td></tr>
+    <tr><td class="term">레이블</td><td>분류에서 맞혀야 할 정답 — 여기선 '재생 우세국인가'</td></tr>
+    <tr><td class="term">특징(feature)</td><td>모델이 판단에 쓰는 입력 — 여기선 전기량·인구·1인당 수요 같은 규모</td></tr>
+    <tr><td class="term">랜덤 포레스트</td><td>여러 판단 나무의 다수결로 답을 고르는 분류·회귀 도구</td></tr>
+    <tr><td class="term">재생 우세국</td><td>재생에너지가 전기의 50% 이상인 나라</td></tr>
+  </table>
+
+  <h2 id="l10"><a href="lesson10.html">10차시 · 정확도만 보면 놓치는 것</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">기준선(baseline)</td><td>가장 흔한 답만 찍었을 때의 정확도 — 비교의 출발선(약 0.656)</td></tr>
+    <tr><td class="term">혼동행렬</td><td>실제 범주와 예측 범주를 맞대어 무엇을 헷갈리는지 보는 표</td></tr>
+    <tr><td class="term">재현율</td><td>실제 재생 우세국 중 모델이 맞게 잡아낸 비율(약 0.254)</td></tr>
+    <tr><td class="term">정밀도</td><td>재생 우세국이라 예측한 것 중 실제로 맞은 비율</td></tr>
+    <tr><td class="term">불균형 데이터</td><td>한 범주가 유난히 많은 데이터 — 정확도가 부풀려짐</td></tr>
+    <tr><td class="term">레이블 누수</td><td>정답에서 파생된 정보를 특징에 넣어 점수를 부풀리는 반칙(화석 비율을 넣으면 0.923)</td></tr>
+  </table>
+
+  <h2 id="l11"><a href="lesson11.html">11차시 · 배포 + 백테스트</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">훈련·검증 분리</td><td>배울 데이터와 시험 볼 데이터를 나누는 일</td></tr>
+    <tr><td class="term">교차검증</td><td>데이터를 여러 조각으로 나눠 돌아가며 시험하고 평균 내는 검증(cv=5)</td></tr>
+  </table>
+
+  <h2 id="l12"><a href="lesson12.html">12차시 · 정답표 없이 비슷한 나라끼리</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">비지도학습</td><td>정답표 없이 데이터를 스스로 묶는 학습</td></tr>
+    <tr><td class="term">군집(클러스터)</td><td>비슷한 것끼리 모은 묶음</td></tr>
+    <tr><td class="term">k-means</td><td>미리 정한 k개 묶음으로 나누는 대표적인 군집 방법</td></tr>
+    <tr><td class="term">실루엣 점수</td><td>얼마나 잘 나뉘었는지 재는 -1~1 점수(1에 가까울수록 좋음)</td></tr>
+    <tr><td class="term">표준화</td><td>열마다 크기 단위를 맞춰 공평하게 비교하도록 만드는 일</td></tr>
+    <tr><td class="term">전원 믹스 5종</td><td>군집의 입력 — 태양광·풍력·수력·원자력·화석 비율</td></tr>
+  </table>
+
+  <h2 id="l13"><a href="lesson13.html">13차시 · k의 선택 · 이상치</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">k(묶음 수)</td><td>k-means에서 몇 묶음으로 나눌지 사람이 정하는 값. 절대 정답은 없음</td></tr>
+    <tr><td class="term">실루엣으로 k 고르기</td><td>여러 k의 실루엣을 견줘 잘 나뉜 k를 고르는 법(k=4가 0.49로 가장 높음)</td></tr>
+    <tr><td class="term">이상치(외톨이 묶음)</td><td>다른 것과 너무 달라 혼자 떨어져 나오는 값(수력 100% 부탄)</td></tr>
+    <tr><td class="term">단일 전원국</td><td>한 발전원에 거의 전부를 의존하는 나라</td></tr>
+    <tr><td class="term">점수 vs 해석</td><td>점수가 좋은 답과 사람이 이해하는 답이 다를 수 있음</td></tr>
+  </table>
+
+  <h2 id="l14"><a href="lesson14.html">14차시 · 이름 붙이기 + 배포</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">군집 해석</td><td>컴퓨터가 나눈 묶음이 무슨 뜻인지 사람이 읽어내는 일</td></tr>
+    <tr><td class="term">군집 이름</td><td>묶음의 전원 믹스를 근거로 붙인 성격 이름(화석의존형 등)</td></tr>
+    <tr><td class="term">네 유형</td><td>2024년 데이터의 화석의존형·신재생형·수력형·원자력형</td></tr>
+    <tr><td class="term">대표국</td><td>각 유형을 잘 보여 주는 나라(사우디·덴마크·부탄·프랑스)</td></tr>
+    <tr><td class="term">이름은 사람이 붙인다</td><td>숫자 묶음에 뜻을 붙이는 건 모델이 아니라 사람의 판단</td></tr>
+  </table>
+
+  <h2 id="l15"><a href="lesson15.html">15차시 · 확장 데모 + 팀 구성</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">월별 일사량</td><td>한 해 열두 달의 햇빛 세기 — 계절에 따라 오르내림</td></tr>
+    <tr><td class="term">계절곡선</td><td>월별 값을 이은 선 — 여름에 오르고 겨울에 내리는 모양</td></tr>
+    <tr><td class="term">API</td><td>프로그램이 주소로 데이터를 받아 오는 창구(여기선 무인증)</td></tr>
+    <tr><td class="term">회귀 · 분류 · 군집</td><td>숫자 맞히기 · 범주 맞히기 · 정답 없이 묶기. 팀 틀 세 가지</td></tr>
+  </table>
+
+  <h2 id="l16"><a href="lesson16.html">16차시(선택) · 연관 분석 · 우연보다 나은가</a></h2>
+  <table class="glossary-table">
+    <tr><th>용어</th><th>뜻</th></tr>
+    <tr><td class="term">연관 분석</td><td>함께 자주 나타나는 항목을 찾는 분석(장바구니 분석)</td></tr>
+    <tr><td class="term">지지도</td><td>전체 중 A·B를 함께 갖춘 비율. 얼마나 자주 함께 나오나</td></tr>
+    <tr><td class="term">신뢰도</td><td>A인 나라 중 B도 갖춘 비율</td></tr>
+    <tr><td class="term">향상도</td><td>신뢰도 ÷ B의 기본 비율. 우연보다 나은지 재는 값</td></tr>
+  </table>
+
+  <div class="callout tip">
+    <div class="h">💡 이 낱말들이 왜 프롬프트에 있나요?</div>
+    <p>프롬프트는 자연어(우리말)로 쓰는 것이 원칙이지만, <b>재료 이름은 정확히 불러 주면</b> AI가 훨씬 잘 알아듣습니다. 파일 이름·주소·열 이름·도구 이름이 그런 재료입니다. 코드 문법은 몰라도 됩니다 — 재료 이름만 정확히 알면 주문할 수 있습니다.</p>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

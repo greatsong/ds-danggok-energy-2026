@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5차시 · 모델링(직선을 긋다) · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">5차시</span>
+  <h1>모델링 — <span class="a">직선을 긋다</span></h1>
+  <div class="under"></div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 만드는 것</div>
+    <ul>
+      <li><b>일사량 예측기 초안</b> — 위도를 슬라이더로 고르면 그 위도의 예상 일사량을 알려 주는 작은 AI</li>
+    </ul>
+  </div>
+
+  <h2>0. 지난 차시까지</h2>
+  <ul>
+    <li>4차시에서 위성 관측의 <b>결측값(-999)</b>을 걸러 내고, 위도를 <b>절댓값</b>으로 바꿔 정리했습니다.</li>
+    <li>적도에서 얼마나 떨어졌는지가 핵심이라, 남반구·북반구를 하나로 묶어 <b>절대위도</b>로 다뤘습니다.</li>
+    <li>이제 이 깨끗한 <b>36개 도시</b>의 점 위에 <b>직선</b>을 긋습니다.</li>
+  </ul>
+
+  <h2>1. 회귀 = 점들에 가장 잘 맞는 직선 긋기</h2>
+  <ul>
+    <li>가로축 절대위도, 세로축 하루 일사량(kWh/m²/day)으로 점을 찍으면 우하향하는 구름이 보입니다.</li>
+    <li>그 구름 한가운데를 지나는 <b>한 줄기 직선</b>을 찾는 일이 <b>회귀</b>입니다.</li>
+    <li>직선의 <b>기울기</b>가 곧 "위도 1도 멀어질 때 일사량이 얼마나 변하는가"를 뜻합니다.</li>
+  </ul>
+  <div class="callout tip">
+    <div class="h">💡 기울기를 읽는 법</div>
+    <ul>
+      <li>이 데이터로 직선을 그으면 기울기가 <b>−0.046 kWh/m²/day</b>가 나옵니다.</li>
+      <li>뜻: 적도에서 위도 <b>1도 멀어질수록</b> 하루 일사량이 평균 <b>0.046만큼 줄어드는</b> 경향.</li>
+      <li>위도 20도 차이면 약 <b>0.9만큼</b> 줄어드는 셈. 한 도시 한 도시의 튐이 아니라 <b>전체 흐름의 방향</b>을 요약한 숫자입니다.</li>
+    </ul>
+  </div>
+
+  <h2>2. "학습"이란 — model.fit 한 줄</h2>
+  <ul>
+    <li>가장 잘 맞는 직선을 <b>사람이 손으로</b> 찾지 않습니다. 컴퓨터가 데이터를 보고 스스로 찾습니다.</li>
+    <li>이 "스스로 규칙을 찾는 과정"이 <b>학습</b>이고, 코드로는 <code>model.fit()</code> 딱 한 줄입니다.</li>
+    <li>학습이 끝난 직선에 새 위도를 넣으면 예측이 나옵니다 → <code>model.predict()</code>.</li>
+  </ul>
+  <table class="daymap">
+    <thead><tr><th>단계</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td><b>학습</b></td><td>점들에 가장 잘 맞는 직선 찾기 (<code>model.fit</code>)</td></tr>
+      <tr><td><b>예측</b></td><td>학습한 직선에 위도를 넣어 일사량 뽑기 (<code>model.predict</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. 예측기 만들기 (①②③)</h2>
+  <ul>
+    <li>도구 = scikit-learn의 선형회귀. requirements.txt엔 <code>scikit-learn</code>·<code>plotly</code>만(스트림릿·판다스·넘파이는 기본 설치, 버전 없이).</li>
+    <li>데이터 = <a href="https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv" target="_blank" rel="noopener"><code>solar_by_latitude.csv</code></a> 주소 그대로 불러오기(다운로드 없음).</li>
+  </ul>
+  <div class="codewrap code"><span class="label">requirements.txt</span><pre>scikit-learn
+plotly</pre></div>
+  <div class="codewrap prompt"><span class="label">① 샘플 프롬프트</span><pre>도시별 위도로 하루 일사량을 예측하는 스트림릿 앱(main.py) 하나를 만들어 줘. 스트림릿 클라우드에 올릴 거야. 조건:
+
+- 데이터는 이 주소에서 불러와(36개 도시의 위도와 하루 평균 일사량이고,
+  열은 도시, 위도, 절대위도, 하루일사량이야. 일사량 단위는 kWh/m²/day):
+  https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv
+- 위성 관측이 빠진 값(-999)이 있으면 빼 줘.
+- 적도에서 얼마나 떨어졌는지가 핵심이니, 위도를 절댓값으로 바꿔서 써 줘.
+- 절대위도로 하루 일사량을 예측하는 회귀 직선을 학습시켜 줘.
+- 슬라이더로 0~70도 사이 위도를 고르면 예상 일사량을 크게 보여 줘.
+- 실제 점들과 학습한 직선을 plotly 그래프로 함께 그려 줘.
+- 필요한 라이브러리 목록(requirements.txt)도 같이 줘. 버전 숫자 없이 이름만,
+  스트림릿·판다스·넘파이는 기본 설치라 빼고.
+- 한국어 라벨, 따뜻한 톤, 초보자용 한국어 주석. main.py 전체 코드를 한 번에 줘.</pre></div>
+  <ul>
+    <li>AI가 아래 <b>모습</b>의 코드를 줍니다(똑같지 않아도 됩니다).</li>
+  </ul>
+  <div class="codewrap code"><span class="label">② AI가 준 코드 예시</span><pre>import streamlit as st
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+st.title("☀️ 위도로 보는 일사량 예측기")
+
+# 수집 — 도시별 위도·일사량 CSV 불러오기 (36개 도시)
+url = "https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv"
+df = pd.read_csv(url)
+
+# 전처리 — 위성 결측(-999)을 빼고, 위도를 절댓값으로
+#          (적도에서 얼마나 떨어졌는지가 핵심이라서)
+df = df[df["irradiance_kwh_m2_day"] &gt; 0]
+df["절대위도"] = df["latitude"].abs()
+
+X = df[["절대위도"]]                  # 대괄호 두 개: 표 모양으로
+y = df["irradiance_kwh_m2_day"]       # 하루 평균 일사량(kWh/m²)
+
+# 학습 — 이 한 줄이 '학습'! 가장 잘 맞는 직선을 찾는다
+model = LinearRegression()
+model.fit(X, y)
+
+# 예측 — 슬라이더로 위도를 넣으면 그 위도의 일사량을 예측
+lat = st.slider("예측할 위도(절댓값)", 0, 70, 20)
+pred = model.predict([[lat]])[0]
+st.subheader(f"위도 {lat}° 예상 일사량: {pred:.2f} kWh/m²/day")
+
+# (지면상 생략 — 실제 코드엔 plotly로 그린 '실제 점 + 학습 직선' 산점도가 함께 옵니다)</pre></div>
+  <ul>
+    <li>핵심은 <code>model.fit(X, y)</code> 한 줄 — 여기서 작은 AI가 태어납니다.</li>
+    <li>슬라이더를 움직이면 예측값이 따라 바뀝니다. 여러 위도를 넣어 봅시다.</li>
+  </ul>
+  <div class="codewrap improve"><span class="label">③ 프롬프트 개선 예시</span><pre>좋아, 이어서 고쳐 줘.
+- 직선의 기울기를 '위도 1도 멀어질 때 일사량이 몇 kWh 줄어드는가'로
+  바꿔서 화면에 크게 보여 줘.
+- 예측 일사량 옆에, 적도(위도 0도)일 때 예측값도 함께 보여 줘.
+- 실제 점은 회색, 학습한 직선은 주황색으로.</pre></div>
+
+  <div class="callout warn">
+    <div class="h">⚠️ 슬라이더를 적도(0도)로 밀면?</div>
+    <ul>
+      <li>직선은 적도를 <b>가장 강한 곳</b>(약 5.9 kWh/m²/day)으로 예측합니다.</li>
+      <li>그런데 실제 적도 도시(퀴토)는 예측보다 <b>한참 낮습니다.</b> 위도 하나로는 다 맞지 않습니다.</li>
+      <li>이 어긋남을 어디까지 믿을지 따지는 것이 다음 차시(평가와 한계)의 중심입니다.</li>
+    </ul>
+  </div>
+
+  <h2>🎒 오늘의 체크 &amp; 링크</h2>
+  <ul class="checklist">
+    <li>회귀는 점들에 가장 잘 맞는 직선을 긋는 일이다</li>
+    <li><code>model.fit()</code> 한 줄이 '학습'이다</li>
+    <li>직선의 기울기(−0.046 kWh/m²/day)는 위도가 멀어질 때 일사량이 주는 흐름을 요약한 숫자다</li>
+    <li>슬라이더로 위도를 넣어 예측값을 확인했다</li>
+    <li>적도를 최강으로 보는 직선과 실제의 어긋남은 따져 볼 거리다 (다음 차시)</li>
+  </ul>
+
+  <h2>📚 오늘의 용어</h2>
+  <details class="glossary">
+    <summary>오늘 나온 낱말 6개 — 외울 필요 없습니다 · 잊으면 여기로</summary>
+    <div class="gin">
+    <table class="glossary-table">
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="term">회귀</td><td>점들 사이로 가장 잘 맞는 직선을 그어 숫자를 예측하는 방법</td></tr>
+      <tr><td class="term">선형회귀</td><td>직선 하나로 관계를 나타내는 가장 기본적인 회귀</td></tr>
+      <tr><td class="term">학습(model.fit)</td><td>데이터를 보고 가장 잘 맞는 직선을 컴퓨터가 스스로 찾는 과정</td></tr>
+      <tr><td class="term">기울기</td><td>직선이 얼마나 가파른지 — 여기선 '위도 1도당 일사량 변화'</td></tr>
+      <tr><td class="term">예측(model.predict)</td><td>학습한 직선에 새 위도를 넣어 일사량을 뽑는 일</td></tr>
+      <tr><td class="term">절편</td><td>직선이 위도 0도(적도)에서 예측하는 값 — 여기선 약 5.9 kWh/m²/day</td></tr>
+    </table>
+    <p class="glossary-more"><a href="glossary.html">📚 전체 용어사전 보기 →</a></p>
+    </div>
+  </details>
+
+  <div class="pager">
+    <a class="prev" href="lesson04.html"><div class="dir">← 이전</div><div class="tt">4차시 · 전처리(위성의 구멍)</div></a>
+    <a class="next" href="lesson06.html"><div class="dir">다음 →</div><div class="tt">6차시 · 평가와 한계</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12차시 · 정답표 없이 비슷한 나라끼리 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">12차시 · 군집 트랙</span>
+  <h1>정답표 없이 <span class="a">비슷한 나라끼리 묶기</span></h1>
+  <div class="under"></div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 만드는 것</div>
+    <ul>
+      <li><b>전원 믹스 군집 초안</b> — 195개국을 발전 방식(전원 믹스)이 비슷한 나라끼리 묶는 앱</li>
+    </ul>
+  </div>
+
+  <h2>0. 회귀·분류엔 정답이 있었다</h2>
+  <ul>
+    <li>회귀: 위도 → 일사량이라는 <b>정답</b>이 있었습니다. 분류: 규모 → 재생 우세 여부라는 <b>정답</b>이 있었습니다.</li>
+    <li>오늘은 정답표가 없습니다. 컴퓨터가 <b>스스로</b> 비슷한 나라끼리 묶습니다. 이것이 <b>비지도학습</b>입니다.</li>
+  </ul>
+  <table class="daymap">
+    <thead><tr><th>종류</th><th>정답표</th><th>하는 일</th><th>예</th></tr></thead>
+    <tbody>
+      <tr><td><b>지도학습</b></td><td>있음</td><td>정답을 보고 규칙을 배움</td><td>일사량 회귀 · 재생 우세 분류</td></tr>
+      <tr><td><b>비지도학습</b></td><td>없음</td><td>스스로 비슷한 것끼리 묶음</td><td>오늘: 전원 믹스 군집</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1. 오늘의 데이터 — 나라별 전원 믹스</h2>
+  <ul>
+    <li>파일 = <code>energy_countries.csv</code> · 각 나라가 전기를 <b>어떤 전원으로 만드는지</b>를 다섯 비율로 담았습니다.</li>
+    <li>전원 다섯 = <b>태양광 · 풍력 · 수력 · 원자력 · 화석</b> 비율입니다. 다섯을 더하면 대체로 100%가 됩니다.</li>
+    <li>다섯 비율이 모두 있는 나라만 남기면 <b>약 190개국</b>이 됩니다.</li>
+  </ul>
+  <div class="callout tip">
+    <div class="h">💡 왜 다섯 전원을 '표준화'할까</div>
+    <ul>
+      <li>화석 비율은 0%부터 90%대까지 넓게 퍼지고, 원자력 비율은 대부분 낮게 몰려 있습니다. 값의 퍼짐이 전원마다 다릅니다.</li>
+      <li>그대로 두면 넓게 퍼진 전원이 묶음을 좌우합니다. 그래서 각 전원을 <b>같은 잣대로 견주도록 표준화(정규화)</b>한 뒤 묶습니다.</li>
+      <li>이 정규화 판단을 왜, 어떻게 하는지는 다음 시간에 더 자세히 다룹니다.</li>
+    </ul>
+  </div>
+
+  <h2>2. 첫 군집 만들기 (①②③)</h2>
+  <ul>
+    <li>도구 = <b>k-means</b>(케이민즈): 미리 정한 묶음 수 <b>k</b>개로 비슷한 것끼리 나누는 방법.</li>
+    <li>잘 나뉜 정도는 <b>실루엣 점수</b>로 잽니다. 1에 가까울수록 안이 촘촘하고 묶음끼리 멀리 떨어집니다.</li>
+    <li>전원이 다섯 종류라, 일단 <b>4묶음</b>으로 나눠 봅니다.</li>
+    <li>requirements.txt에는 <code>scikit-learn</code>만 (스트림릿·판다스·넘파이는 기본 설치 · 버전 없이).</li>
+  </ul>
+  <div class="codewrap code"><span class="label">requirements.txt</span><pre>scikit-learn</pre></div>
+  <div class="codewrap prompt"><span class="label">① 샘플 프롬프트</span><pre>스트림릿 '전원 믹스 군집' 앱 하나(main.py)를 만들어줘.
+스트림릿 클라우드에 올릴 거야. 조건:
+
+- 데이터는 이 주소에서 불러와. 나라마다 태양광·풍력·수력·원자력·화석
+  발전 비율이 들어 있어:
+  https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv
+- 다섯 비율이 하나라도 비어 있는 나라는 빼 줘.
+- 다섯 비율을 같은 잣대로 견주도록 표준화한 뒤, k-means로 비슷한
+  발전 방식의 나라끼리 4묶음으로 나눠 줘.
+- 얼마나 잘 나뉘었는지 실루엣 점수를 카드로 크게 보여주고,
+  이 점수가 뭔지 한 줄로 설명해 줘.
+- 묶음마다 나라가 몇 개씩 들어갔는지도 보여 줘.
+- 필요한 라이브러리 목록(requirements.txt)도 같이 줘.
+  버전 숫자 없이 이름만, 스트림릿·판다스·넘파이는 기본 설치라 빼고.
+- 한국어 라벨, 따뜻한 톤, 초보자용 한국어 주석. main.py 전체 코드를
+  한 번에 줘.</pre></div>
+  <ul><li>AI가 아래 <b>모습</b>의 코드를 줍니다 (똑같지 않아도 됩니다).</li></ul>
+  <div class="codewrap code"><span class="label">② AI가 준 코드 (예시)</span><pre>import streamlit as st
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+st.title("🌍 전원 믹스로 나라 묶기")
+
+url = "https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv"
+df = pd.read_csv(url)
+
+# 다섯 전원 비율 — 하나라도 비면 그 나라는 빼기
+mix = ["solar_pct", "wind_pct", "hydro_pct", "nuclear_pct", "fossil_pct"]
+g = df.dropna(subset=mix).copy()
+
+# 같은 잣대로 견주도록 표준화(정규화)
+X = StandardScaler().fit_transform(g[mix])
+
+# k-means로 4묶음
+model = KMeans(n_clusters=4, random_state=42, n_init=10)
+labels = model.fit_predict(X)
+
+# 얼마나 잘 나뉘었나 — 실루엣 점수(1에 가까울수록 좋음)
+score = silhouette_score(X, labels)
+st.metric("실루엣 점수 (1에 가까울수록 잘 나뉨)", f"{score:.2f}")
+
+# 묶음별 나라 수
+g["묶음"] = labels
+st.subheader("묶음별 나라 수")
+st.write(g["묶음"].value_counts().sort_index())</pre></div>
+  <div class="callout check">
+    <div class="h">✔️ 실행하면 이렇게 나온다 (준비 시점 기준)</div>
+    <ul>
+      <li>약 190개국이 4묶음으로 나뉘고, 실루엣 점수는 <b>0.49 안팎</b>입니다.</li>
+      <li>묶음 크기는 서로 많이 다릅니다. 한 묶음은 100개국이 넘고, 어떤 묶음은 20개국 안팎으로 작습니다.</li>
+      <li>데이터가 갱신돼 숫자는 조금씩 달라집니다. 점수가 0.49 근처면 성공입니다.</li>
+    </ul>
+  </div>
+  <div class="codewrap improve"><span class="label">③ 프롬프트 개선 (예시)</span><pre>좋아! 이어서 고쳐줘.
+- 묶음마다 대표 나라 몇 개(그 묶음에서 발전량이 큰 나라)를 함께
+  보여줘.
+- 묶음마다 다섯 전원의 평균 비율도 표로 보여줘. 어느 묶음이
+  화석에 몰려 있고 어느 묶음이 수력에 몰려 있는지 한눈에 알게.</pre></div>
+
+  <h2>3. 눈에 걸리는 것 하나</h2>
+  <ul>
+    <li>정답표가 없는데도 컴퓨터가 나라를 묶었습니다. 신기한 순간입니다.</li>
+    <li>그런데 <b>왜 하필 4묶음일까요? 3묶음이나 5묶음이면 결과가 달라질까요?</b></li>
+    <li>그리고 <b>한 전원에 100% 의존하는 극단적인 나라</b>(예: 수력 100%인 부탄)는 어느 묶음에 들어갈지도 궁금합니다.</li>
+  </ul>
+  <div class="callout warn">
+    <div class="h">⚠️ 오늘은 답하지 않는다 (다음 시간 재료)</div>
+    <ul>
+      <li>이 두 질문, 즉 "묶음 수 k의 선택"과 "극단적인 나라(이상치)"는 <b>13차시</b>에서 자세히 다룹니다.</li>
+      <li>지금은 "군집엔 정해진 정답이 없다"는 낌새만 챙깁니다.</li>
+    </ul>
+  </div>
+
+  <h2>📚 오늘의 용어</h2>
+  <details class="glossary">
+    <summary>오늘 나온 낱말 — 외울 필요 없어요 · 잊으면 여기로</summary>
+    <div class="gin">
+    <table class="glossary-table">
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="term">비지도학습</td><td>정답표 없이 데이터를 스스로 묶는 학습</td></tr>
+      <tr><td class="term">군집(클러스터)</td><td>비슷한 것끼리 모은 묶음</td></tr>
+      <tr><td class="term">k-means</td><td>미리 정한 k개 묶음으로 나누는 대표적인 군집 방법</td></tr>
+      <tr><td class="term">실루엣 점수</td><td>얼마나 잘 나뉘었는지 재는 0~1 점수 (1에 가까울수록 좋음)</td></tr>
+      <tr><td class="term">표준화(정규화)</td><td>값의 퍼짐이 다른 특징들을 같은 잣대로 견주도록 맞추는 일</td></tr>
+      <tr><td class="term">전원 믹스</td><td>한 나라가 전기를 어떤 전원으로 얼마씩 만드는지의 구성</td></tr>
+    </table>
+    <p class="glossary-more"><a href="glossary.html">📚 전체 용어사전 보기 →</a></p>
+    </div>
+  </details>
+
+  <h2>🎒 오늘의 체크</h2>
+  <ul class="checklist">
+    <li>지도학습(정답 있음)과 비지도학습(정답 없음)을 구분할 수 있다</li>
+    <li>다섯 전원을 표준화한 뒤 묶는 이유를 안다</li>
+    <li>k-means로 나라를 4묶음으로 나누고 실루엣 점수(0.49 안팎)를 봤다</li>
+    <li>"왜 4묶음인가"와 "극단적인 나라는 어디로"라는 질문을 남겨 뒀다</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="lesson11.html"><div class="dir">← 이전</div><div class="tt">11차시 · 배포 + 백테스트</div></a>
+    <a class="next" href="lesson13.html"><div class="dir">다음 →</div><div class="tt">13차시 · k의 선택과 이상치</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

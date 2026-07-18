@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14차시 · 군집에 이름 붙이기와 배포 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">14차시 · 군집 트랙 마무리</span>
+  <h1>이름은 <span class="a">사람이 붙인다</span></h1>
+  <div class="under"></div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 만드는 것</div>
+    <ul>
+      <li><b>나라 전원 성격 찾기 앱</b> — 나라 이름을 넣으면 소속 유형과 그 유형의 전원 믹스, 내가 붙인 이름을 보여 주는 앱 (배포까지). "한국은 어디에?"도 함께 확인</li>
+    </ul>
+  </div>
+
+  <h2>0. 컴퓨터는 묶기만 한다</h2>
+  <ul>
+    <li>지난 두 시간, 컴퓨터는 나라를 전원 믹스가 비슷한 4묶음으로 나눴어요.</li>
+    <li>그런데 컴퓨터가 준 건 <b>묶음 0, 1, 2, 3</b>이라는 번호뿐입니다. 그 번호엔 <b>뜻이 없어요.</b></li>
+    <li>이 묶음이 "화석에 기댄 나라들"인지 "원자력에 기댄 나라들"인지 읽어내는 건 <b>사람의 몫</b>입니다. 오늘의 마지막 한 걸음이에요.</li>
+  </ul>
+  <div class="callout warn">
+    <div class="h">⚠️ 묶음 번호는 실행마다 바뀐다</div>
+    <ul>
+      <li>k-means의 묶음 번호(0·1·2·3)는 돌릴 때마다 순서가 달라질 수 있어요.</li>
+      <li>그러니 번호를 외우지 말고, <b>묶음의 평균 전원 믹스</b>를 보고 이름을 붙입니다.</li>
+    </ul>
+  </div>
+
+  <h2>1. 네 묶음의 성격 읽기</h2>
+  <p>각 묶음의 <b>평균 전원 믹스</b>를 보면 성격이 드러나요. 어떤 전원이 크게 튀는지 보고 이름을 정합니다.</p>
+  <table class="daymap">
+    <thead><tr><th>묶음의 평균 믹스</th><th>어떤 나라들일까</th><th>이름 · 나라 수</th></tr></thead>
+    <tbody>
+      <tr><td>화석 <b>83%</b>가 압도적</td><td>전기를 대부분 석탄·가스·석유에서</td><td><b>화석의존형</b> · 107개국<br>(이라크·사우디·이란)</td></tr>
+      <tr><td>태양광 <b>18%</b> + 풍력 <b>23%</b></td><td>바람·햇빛을 크게 끌어올린 나라</td><td><b>신재생형</b> · 21개국<br>(덴마크·리투아니아·칠레)</td></tr>
+      <tr><td>수력 <b>70%</b>가 큰 몫</td><td>강·댐에 기댄 나라</td><td><b>수력형</b> · 48개국<br>(부탄·파라과이·오스트리아)</td></tr>
+      <tr><td>원자력 <b>39%</b>가 특징</td><td>원자력을 크게 쓰는 나라</td><td><b>원자력형</b> · 14개국<br>(프랑스·벨기에)</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip">
+    <div class="h">💡 이름의 근거를 말로</div>
+    <ul>
+      <li>"프랑스는 원자력이 67.7%로 압도적이니 <b>원자력형</b>"처럼, 평균 믹스를 근거로 붙여요.</li>
+      <li>이름은 정답이 아니라 <b>해석</b>입니다. 근거만 또렷하면 다르게 불러도 돼요.</li>
+    </ul>
+  </div>
+
+  <h2>2. 검색 앱 만들고 배포하기 (①②③)</h2>
+  <ul>
+    <li>만들 것 = 나라 이름을 넣으면 <b>소속 유형 + 그 유형의 평균 믹스 + 내가 붙인 이름</b>이 뜨는 앱</li>
+    <li>requirements.txt에는 <code>scikit-learn</code>·<code>plotly</code>만 (기본 설치 제외 · 버전 없이).</li>
+  </ul>
+
+  <div class="codewrap prompt"><span class="label">① 샘플 프롬프트</span><pre>나라 전원 군집 앱을 배포용으로 정리해 줘. 스트림릿 클라우드에 올릴 거야. 조건:
+
+- 전원 믹스 다섯 값의 크기를 맞춘 뒤 k-means 4묶음으로 나눠 줘.
+- 각 묶음의 '평균 전원 믹스'를 막대그래프로 보여 줘.
+- 어떤 전원이 큰지 보고 묶음마다 이름을 붙일 수 있게 해줘.
+  예: 화석의존형, 신재생형, 수력형, 원자력형.
+- 위에 나라 이름 검색창을 둬. 나라를 넣으면 그 나라가 어느 유형인지,
+  그 유형의 평균 믹스가 무엇인지 보여줘.
+- 한국(South Korea)의 결과는 늘 아래에 함께 보여 줘.
+- 한국어 라벨, 따뜻한 톤, 초보자용 한국어 주석. main.py 전체 코드를 한 번에 줘.
+- 필요한 라이브러리 목록(requirements.txt)도 버전 없이 같이 줘.</pre></div>
+
+  <div class="codewrap code"><span class="label">② AI가 준 코드 예시</span><pre>import streamlit as st
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+st.title("🌍 나라 전원 성격 찾기")
+
+@st.cache_data
+def load():
+    url = "https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv"
+    return pd.read_csv(url)
+
+c = load()
+sh = ["solar_pct", "wind_pct", "hydro_pct", "nuclear_pct", "fossil_pct"]
+g = c.dropna(subset=sh).copy()
+X = StandardScaler().fit_transform(g[sh])
+g["묶음"] = KMeans(n_clusters=4, random_state=42, n_init=10).fit_predict(X)
+
+# 번호가 아니라 평균 믹스를 보고 이름을 붙인다(번호는 실행마다 바뀜)
+def 이름붙이기(평균):
+    if 평균["fossil_pct"] >= 50: return "화석의존형"
+    if 평균["nuclear_pct"] >= 25: return "원자력형"
+    if 평균["hydro_pct"] >= 40: return "수력형"
+    return "신재생형"
+
+이름 = {}
+for cl in sorted(g["묶음"].unique()):
+    이름[cl] = 이름붙이기(g[g["묶음"] == cl][sh].mean())
+g["유형"] = g["묶음"].map(이름)
+
+# 나라 검색
+q = st.text_input("나라 이름을 영어로 입력하세요", "France")
+if q in list(g["country"]):
+    row = g[g["country"] == q].iloc[0]
+    st.subheader(f"{q} → {row['유형']}")
+    st.write(row[sh].round(1).to_dict())
+else:
+    st.info("그 나라를 찾지 못했어요. 영어 이름을 다시 확인해 주세요.")
+
+# 한국은 어디에?
+kr = g[g["country"] == "South Korea"].iloc[0]
+st.markdown(f"**한국은 어디에?** → {kr['유형']}  ·  원자력 {kr['nuclear_pct']:.1f}% · 화석 {kr['fossil_pct']:.1f}%")</pre></div>
+
+  <div class="callout check">
+    <div class="h">✔️ 실행하면 이렇게 나온다</div>
+    <ul>
+      <li>France를 넣으면 <b>원자력형</b>, Denmark는 <b>신재생형</b>, Iraq는 <b>화석의존형</b>, Bhutan은 <b>수력형</b>에 들어가요.</li>
+      <li>한국은 <b>원자력형</b>으로 묶입니다. 원자력 30.2% · 화석 60.1%.</li>
+      <li>평균 믹스를 보고 <code>이름붙이기</code>의 기준을 손봐 네 이름을 완성하면 끝이에요.</li>
+    </ul>
+  </div>
+
+  <div class="callout warn">
+    <div class="h">⚠️ 같은 묶음이어도 안을 들여다본다 — "한국은 어디에?"</div>
+    <ul>
+      <li>한국은 원자력형으로 묶였지만, 같은 묶음의 프랑스는 화석이 <b>5%</b>인데 한국은 <b>60%</b>예요.</li>
+      <li>원자력을 상당히 쓴다는 점은 닮았지만, 한국은 여전히 전기의 절반 넘게 화석에 기댑니다.</li>
+      <li>묶음 이름은 <b>큰 성격</b>을 말할 뿐입니다. 같은 유형 안에서도 나라마다 사정이 다르다는 걸 놓치지 마세요.</li>
+    </ul>
+  </div>
+
+  <div class="codewrap improve"><span class="label">③ 프롬프트 개선 예시</span><pre>좋아! 배포용으로 마무리해 줘.
+- 검색한 나라와 한국을 같은 막대그래프에 나란히 놓아,
+  두 나라의 전원 믹스를 눈으로 견주게 해줘.
+- 맨 위에 "이 유형은 컴퓨터가 나눴고, 이름은 사람이 붙였습니다"
+  라는 한 줄 안내를 넣어줘.
+- 같은 유형이어도 나라마다 화석 비중이 다를 수 있다는 짧은 설명도 붙여줘.</pre></div>
+
+  <h3>2-1. 배포하기 (클릭)</h3>
+  <ol class="steps">
+    <li><span class="st">깃허브에 올리기</span><br><code>main.py</code>와 <code>requirements.txt</code>를 내 깃허브 저장소에 올린다.</li>
+    <li><span class="st">스트림릿 연결</span><br><a href="https://share.streamlit.io" target="_blank" rel="noopener"><code>share.streamlit.io</code></a>에서 <b>New app</b> → 저장소·<code>main.py</code> 선택 → <b>Deploy</b>. 준비에 1~2분. (화면 구성은 조금씩 바뀔 수 있어요 — 못 찾으면 AI에게 물어보기)</li>
+    <li><span class="st">주소 확인·게시</span><br>생긴 앱 주소(URL)를 갤러리에 올리고, 짝의 앱을 눌러 좋아요와 한 줄 피드백을 남긴다.</li>
+  </ol>
+
+  <h2>3. 군집 트랙 마무리</h2>
+  <ul>
+    <li>비지도학습으로 나라를 묶고(12차시), 그 묶음이 어떻게 달라지는지 확인하고(13차시), 오늘 <b>뜻을 붙였어요.</b></li>
+    <li>데이터 과학의 마지막 한 걸음은 계산이 아니라 <b>해석</b>입니다.</li>
+  </ul>
+  <div class="callout check">
+    <div class="h">✔️ 세 트랙을 지나며 배운 것</div>
+    <ul>
+      <li>회귀: 위도로 일사량을 예측해도 <b>언제 믿을 수 있나</b>를 먼저 물었다.</li>
+      <li>분류: 정확도가 높아도 <b>무엇을 놓쳤나</b>를 봤다.</li>
+      <li>군집: 점수가 정답을 주지 않기에 <b>사람이 이름을 붙인다.</b></li>
+    </ul>
+  </div>
+
+  <div class="callout mini">
+    <div class="h">📝 수행 과제 — 이름의 근거</div>
+    <ul>
+      <li>내가 붙인 유형 이름 네 개와, 각 이름을 붙인 <b>근거(평균 믹스에서 어떤 전원이 컸는지)</b>를 한 줄씩 적어요.</li>
+      <li>"한국은 원자력형이지만 화석 60%"가 무슨 뜻인지 한 줄로 씁니다.</li>
+      <li>배포한 앱 주소를 갤러리에 올려요.</li>
+    </ul>
+  </div>
+
+  <h2>📚 오늘의 용어</h2>
+  <details class="glossary">
+    <summary>오늘 나온 낱말 4개 — 외울 필요 없습니다 · 잊으면 여기로</summary>
+    <div class="gin">
+    <table class="glossary-table">
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="term">군집 해석</td><td>컴퓨터가 나눈 묶음이 무슨 뜻인지 사람이 읽어내는 일</td></tr>
+      <tr><td class="term">평균 믹스</td><td>한 묶음에 속한 나라들의 전원 비중을 평균 낸 값. 묶음의 성격</td></tr>
+      <tr><td class="term">이름 붙이기</td><td>평균 믹스를 근거로 유형 이름(화석의존형 등)을 정하는 판단</td></tr>
+      <tr><td class="term">배포</td><td>내가 만든 앱을 인터넷 주소로 남과 공유하는 것</td></tr>
+    </table>
+    <p class="glossary-more"><a href="glossary.html">📚 전체 용어사전 보기 →</a></p>
+    </div>
+  </details>
+
+  <h2>🎒 오늘의 체크 & 링크</h2>
+  <ul class="checklist">
+    <li>묶음의 평균 믹스를 보고 성격을 읽을 수 있다</li>
+    <li>네 유형에 근거를 대며 이름을 붙였다</li>
+    <li>한국이 원자력형이면서도 화석 60%라는 걸 확인했다</li>
+    <li>나라 검색 앱을 배포하고 주소를 갤러리에 올렸다</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="lesson13.html"><div class="dir">← 이전</div><div class="tt">13차시 · k의 선택과 이상치</div></a>
+    <a class="next" href="lesson15.html"><div class="dir">다음 →</div><div class="tt">15차시 · 태양광 계절곡선 + 팀 구성</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

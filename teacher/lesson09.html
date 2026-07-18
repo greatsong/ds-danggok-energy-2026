@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9차시 (교사용) · 재생 우세국 · 첫 분류 모델 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👩‍🏫</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">👩‍🏫</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="../lesson09.html">학생용 9차시 ↗</a>
+  <span class="badge teacher">교사용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">9차시 · 교사용</span>
+  <h1>재생 우세국 · 첫 분류 모델 — <span class="a">교사 진행안</span></h1>
+  <div class="under"></div>
+  <p class="lead">학생용 <a href="../lesson09.html">9차시 페이지 ↗</a>를 화면에 띄운 채 진행합니다.
+  여기에는 <b>시간표 · 멘트 · 예상 질문 · 예상 오류 · 이론 심화</b>를 덧댔습니다.</p>
+
+  <div class="callout say">
+    <div class="h">🎙️ 도입 멘트 — 잠재량에서 실제로</div>
+    <p>“회귀 트랙에서 우리는 위도로 <b>일사량</b>이라는 숫자를 맞혔어요. 그런데 8차시에서 짚었죠 — <b>햇빛이 좋아도 실제 재생 발전이 많은 건 아니다.</b> 정책과 설비가 좌우하니까요. 오늘은 질문을 바꿉니다. ‘이 나라는 재생에너지로 전기를 <b>절반 이상</b> 만드는가?’ 답이 숫자면 회귀, 예·아니오면 분류예요.”</p>
+  </div>
+
+  <h2>⏱️ 50분 진행 시간표</h2>
+  <table class="timetable">
+    <tr><th>시간</th><th>블록</th><th>핵심</th></tr>
+    <tr><td>0~8′</td><td>도입</td><td>회귀(숫자·잠재량)와 분류(예·아니오·실제) 가르기 · 잠재량≠실제 발전(8차시 다리)</td></tr>
+    <tr><td>8~22′</td><td>데이터 만나기</td><td>energy_countries.csv 소개(195개국·2024) · 레이블 정의(재생 50% 이상) · 우세 67 / 아님 128</td></tr>
+    <tr><td>22~43′</td><td>①②③ 실습</td><td>규모 특징 RF → 교차검증 정확도(약 57.9%) · <code>model.fit()</code>은 회귀와 같은 방식</td></tr>
+    <tr><td>43~50′</td><td>정리 (이월 가능)</td><td>“많은 쪽만 찍으면 몇 %?” 질문 남기기 → 10차시 복선</td></tr>
+  </table>
+  <div class="callout say">
+    <div class="h">🎙️ 오늘의 발견을 만드는 한 문장</div>
+    <p>실습이 끝나 정확도 57.9%가 뜨는 <b>바로 그 순간</b>에 던지세요. “좋아요. 그런데 <b>아무 규칙 없이 많은 쪽(아님)으로만 찍으면</b> 몇 퍼센트일까요?” 이 한 문장이 10차시 전체를 끌고 갑니다. 답은 오늘 하지 말고 질문만 남깁니다.</p>
+  </div>
+
+  <h2>블록별 진행 노트</h2>
+
+  <h3>도입 (0~8′)</h3>
+  <div class="callout ask">
+    <div class="h">🙋 예상 질문</div>
+    <p><b>“회귀랑 분류랑 뭐가 그렇게 달라요? 둘 다 예측이잖아요.”</b> → “맞아요, 둘 다 예측이에요. 딱 하나만 보면 됩니다. <b>답이 숫자 하나로 나오면 회귀</b>(일사량 5.2), <b>정해진 칸 중 하나로 나오면 분류</b>(재생 우세: 예). ‘1인당 수요 예측’은 회귀, ‘재생 우세인가’는 분류예요.”</p>
+  </div>
+
+  <h3>데이터 만나기 (8~22′)</h3>
+  <div class="callout theory">
+    <div class="h">📖 이론 심화 — 분류와 지도학습 (지도서 6장 참고)</div>
+    <p>분류는 연속값이 아니라 <b>범주</b>를 예측하는 지도학습입니다(회귀도 지도학습이었음 — 바뀐 건 정답이 숫자냐 예·아니오냐뿐). 오늘 정답 열은 <code>renewables_pct</code>를 50% 기준으로 자른 <code>target</code>, 특징은 규모 세 가지(발전량·인구·1인당 수요)입니다. 클래스 분포가 <b>‘아님’ 쪽에 기울어 있다</b>(아님 128 : 우세 67, 곧 65.6% : 34.4%)는 사실을 교사는 미리 알고 있어야 합니다. 이 불균형과 ‘규모는 재생 여부와 상관이 약하다’는 점이 다음 시간 ‘정확도만 보면 놓치는 것’의 뿌리라, 오늘은 개수만 확인하고 지나갑니다.</p>
+  </div>
+  <div class="callout err">
+    <div class="h">🧯 예상 오류 (빈출)</div>
+    <p><b>결측 처리 순서</b> → 반드시 <code>dropna</code>로 재생 비율·발전량·인구가 빈 나라를 <b>먼저 빼고</b>, 그 뒤 규모 특징의 남은 결측을 <b>중앙값으로 채웁니다</b>. 순서를 바꾸면 빈 나라가 잘못된 값으로 채워집니다. · <b>KeyError: 열 이름</b> → 열은 영어(<code>renewables_pct</code>·<code>electricity_twh</code> 등)입니다. 한국어 열을 가정한 코드면 프롬프트의 열 안내를 다시 붙여넣기. · <b>정확도 수치가 교재와 다름</b> → 57.9%는 준비 시점 값이자 <b>교차검증 실측</b>입니다. 데이터 갱신과 라이브러리 버전에 따라 55~60% 사이로 흔들릴 수 있습니다(정상). 서사(“규모만으론 애매하다”)는 그대로 유효합니다. · <b>교차검증이 느리다는 호소</b> → 195행이라 몇 초면 끝납니다. 오래 걸리면 데이터를 다시 받는 중일 수 있으니 잠시 기다립니다.</p>
+  </div>
+
+  <h3>①②③ 실습 (22~43′)</h3>
+  <div class="callout say">
+    <div class="h">🎙️ 멘트 — 회귀 때와 같은 방식</div>
+    <p>“학습시키는 방식은 회귀나 분류나 같아요. <code>model.fit()</code>으로 배우고 예측하죠. 바뀐 건 ‘숫자’ 대신 ‘예·아니오’를 맞힌다는 것뿐이에요. 다만 나라가 195개뿐이라 한 번 잘라 시험하면 들쭉날쭉해서, <b>다섯 조각으로 나눠 번갈아 시험</b>합니다. 이게 교차검증이에요.”</p>
+  </div>
+  <div class="callout ask">
+    <div class="h">🙋 예상 질문</div>
+    <p><b>“랜덤 포레스트가 뭐예요?”</b> → “<b>여러 판단 나무의 다수결</b>이에요. 나무 한 그루가 ‘발전량이 크고 인구가 많으면 …’ 식으로 갈래를 치고, 그런 나무 여럿이 투표해서 예·아니오를 정해요. 원리는 뒤에 더 봐도 되고, 지금은 ‘돌아간다’는 체험이 먼저예요.” · <b>“57.9%면 잘한 거예요, 못한 거예요?”</b> → (여기서 판정하지 말고) “좋은 질문이에요. 그 57.9%의 정체를 <b>다음 시간에</b> 세 각도로 따져 봅니다.”</p>
+  </div>
+
+  <div class="callout tip">
+    <div class="h">🧾 생기부 관찰 지점</div>
+    <p><b>결과 해석</b> — 정확도 57.9%가 떴을 때 그냥 받아들이지 않고 “많은 쪽만 찍으면 몇 %인가”처럼 <b>기준선을 스스로 되묻는</b> 학생의 반응을 채집(다음 차시 심화 연결).</p>
+  </div>
+
+  <h2>✅ 9차시 마무리 체크 (교사)</h2>
+  <ul class="checklist">
+    <li>전원 첫 분류기 실행 · 교차검증 정확도 카드 확인? (막힌 학생 → 짝 페어링)</li>
+    <li>결측 처리 순서(dropna 먼저, 중앙값 채움 나중)로 막힌 사례 개별 점검</li>
+    <li>회귀=숫자 / 분류=예·아니오 구분을 전원 말로 설명 가능?</li>
+    <li>“많은 쪽만 찍으면 몇 %인가” 질문을 남기고 마쳤는가 (10차시 복선)</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="lesson08.html"><div class="dir">← 이전</div><div class="tt">8차시 · 회귀 정리 (교사용)</div></a>
+    <a class="next" href="lesson10.html"><div class="dir">다음 →</div><div class="tt">10차시 · 정확도만 보면 놓치는 것 (교사용)</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 교사용 자료</footer>
+<script src="../assets/copy.js"></script>
+</body>
+</html>

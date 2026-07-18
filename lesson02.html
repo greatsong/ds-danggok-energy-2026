@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차시 · 데이터 만나기 · 표를 보는 눈 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">2차시</span>
+  <h1>데이터 만나기 · <span class="a">표를 보는 눈</span></h1>
+  <div class="under"></div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 만드는 것</div>
+    <ul>
+      <li><b>두 표 첫 인상 메모</b> — 도시 햇빛 표와 나라 에너지 표를 숫자로 요약</li>
+    </ul>
+  </div>
+
+  <h2>0. 지난 차시</h2>
+  <ul>
+    <li>내 질문 카드 1장 · 앵커 질문 = <b>"적도에 가까울수록 햇빛은 정말 더 강한가"</b></li>
+    <li>오늘 → 그 질문의 데이터를 <b>처음 열어 봅니다</b>.</li>
+  </ul>
+
+  <div class="callout tip">
+    <div class="h">📦 오늘 만나는 두 표</div>
+    <ul>
+      <li><b>도시 햇빛 표</b>(solar_by_latitude.csv) = 회귀 트랙(1~8차시)의 앵커 데이터</li>
+      <li><b>나라 에너지 표</b>(energy_countries.csv) = 분류·군집 트랙(9~14차시)에서 쓸 데이터</li>
+    </ul>
+  </div>
+
+  <h2>1. 두 표 — 어떤 데이터인가</h2>
+  <div class="callout tip">
+    <div class="h">📦 오늘 쓸 데이터</div>
+    <ul>
+      <li>파일 = <code>solar_by_latitude.csv</code> · 세계 <b>36개 도시</b>의 위도와 햇빛 세기 · 열 = <b>도시 · 위도 · 절댓값 위도 · 일사량</b></li>
+      <li>일사량 단위 = <b>kWh/m²/day</b>(하루 1㎡에 쏟아지는 햇빛 에너지) · 주소 = <a href="https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv" target="_blank" rel="noopener"><code>solar_by_latitude.csv</code></a></li>
+      <li>파일 = <code>energy_countries.csv</code> · 세계 <b>195개국</b>(2024년)의 전기 생산과 전원 믹스 · 주소 = <a href="https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv" target="_blank" rel="noopener"><code>energy_countries.csv</code></a></li>
+    </ul>
+  </div>
+  <ul>
+    <li>큰 표는 <b>통째로 보지 않습니다</b>. 두 가지만 눈에 익힙니다.</li>
+  </ul>
+  <table class="daymap">
+    <thead><tr><th>보는 법</th><th>무엇을 보나</th></tr></thead>
+    <tbody>
+      <tr><td><b>앞부분 몇 줄</b></td><td>열 이름·값의 생김새(표가 어떻게 생겼나)</td></tr>
+      <tr><td><b>요약통계</b></td><td>개수·평균·최소·최대(표의 첫 인상)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. 표의 첫 인상 뽑기 (①②③)</h2>
+  <div class="codewrap prompt"><span class="label">① 샘플 프롬프트</span><pre>두 데이터를 스트림릿으로 불러와 줘. 도시 햇빛 표는 앞부분 다섯 줄을,
+나라 에너지 표는 개수·평균·최소·최대가 보이는 요약통계를 보여 줘.
+주소는 여기야:
+https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv
+https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv</pre></div>
+  <ul>
+    <li>여러분 화면이 이런 모습이면 성공입니다. 글자까지 같을 필요 없습니다.</li>
+  </ul>
+  <div class="codewrap code"><span class="label">② AI가 준 코드 예시</span><pre>import streamlit as st
+import pandas as pd
+
+st.title("☀️ 두 데이터의 첫 인상")
+
+# 도시 햇빛 표 · 나라 에너지 표 불러오기
+solar = "https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv"
+energy = "https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv"
+s = pd.read_csv(solar)
+c = pd.read_csv(energy)
+
+# 도시 표 — 앞부분 다섯 줄(표가 어떻게 생겼나)
+st.subheader("도시 햇빛 표 앞부분")
+st.dataframe(s.head())
+
+# 나라 표 — 요약통계(개수·평균·최소·최대)
+st.subheader("나라 에너지 표 요약")
+st.dataframe(c.describe())</pre></div>
+  <ul>
+    <li>결과를 보고 → 세 박자대로 <b>③ 개선</b>으로 한 걸음 더 나아갑니다.</li>
+  </ul>
+  <div class="codewrap improve"><span class="label">③ 프롬프트 개선 예시</span><pre>좋아! 여기에 하나 더 더해 줘.
+열마다 빠진 값(관측이 없는 칸)이 몇 개인지도 함께 표로 보여 줘.</pre></div>
+
+  <div class="callout check">
+    <div class="h">✔️ 요약통계 읽는 법</div>
+    <ul>
+      <li><b>개수(count)</b> = 값이 몇 개 있나(빈 칸은 안 셈)</li>
+      <li><b>평균(mean)</b> = 다 더해 개수로 나눈 값 · <b>최소·최대</b> = 가장 낮은/높은 값</li>
+      <li>나라 에너지 표에서 화석 비율 평균은 약 <b>57.7%</b>, 재생 비율 평균은 약 <b>38.7%</b>입니다.</li>
+    </ul>
+  </div>
+
+  <div class="callout warn">
+    <div class="h">🔎 오늘의 발견 — 두 표의 크기와 단위</div>
+    <ul>
+      <li>도시 햇빛 표는 <b>36개 도시</b>, 나라 에너지 표는 <b>195개국</b>. 크기가 다릅니다.</li>
+      <li>일사량은 <b>kWh/m²/day</b>라는 단위가 붙습니다. 단위를 모르면 숫자 <b>5.2</b>가 큰지 작은지 알 수 없습니다.</li>
+      <li>"이 숫자가 무엇을 재는 값이지?" → 단위와 열 이름을 먼저 확인하는 습관이 감식의 출발점입니다.</li>
+    </ul>
+  </div>
+
+  <h2>📚 오늘의 용어</h2>
+  <details class="glossary">
+    <summary>오늘 나온 낱말 6개 — 외울 필요 없습니다 · 잊으면 여기로</summary>
+    <div class="gin">
+    <table class="glossary-table">
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="term">행 / 열</td><td>표의 가로 한 줄 / 세로 한 칸(도시가 행, 일사량이 열)</td></tr>
+      <tr><td class="term">일사량</td><td>땅에 쏟아지는 햇빛 에너지의 양 — 여기선 하루 1㎡ 기준</td></tr>
+      <tr><td class="term">kWh/m²/day</td><td>일사량의 단위 — 하루 동안 1㎡에 들어온 햇빛 에너지</td></tr>
+      <tr><td class="term">전원 믹스</td><td>전기를 어떤 발전원(태양광·풍력·수력·원자력·화석)으로 얼마씩 만드는지의 비율</td></tr>
+      <tr><td class="term">요약통계</td><td>개수·평균·최소·최대로 표의 첫 인상을 잡는 숫자</td></tr>
+      <tr><td class="term">판다스(pandas)</td><td>파이썬에서 표 데이터를 다루는 대표 도구</td></tr>
+    </table>
+    <p class="glossary-more"><a href="glossary.html">📚 전체 용어사전 보기 →</a></p>
+    </div>
+  </details>
+
+  <h2>🎒 오늘의 체크</h2>
+  <ul class="checklist">
+    <li>표의 앞부분과 요약통계로 데이터의 첫 인상을 잡을 수 있다</li>
+    <li>개수·평균·최소·최대가 무엇인지 안다</li>
+    <li>일사량 단위 kWh/m²/day가 무엇을 재는지 안다</li>
+    <li>두 표의 크기(도시 36 · 국가 195)를 메모했다</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="lesson01.html"><div class="dir">← 이전</div><div class="tt">1차시 · 데이터 과학이란 · 질문 세우기</div></a>
+    <a class="next" href="lesson03.html"><div class="dir">다음 →</div><div class="tt">3차시 · 시각화 · 산점도에서 튀는 점 발견</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

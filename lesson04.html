@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4차시 · 전처리 · 절댓값을 쓰는 까닭 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">4차시</span>
+  <h1>전처리 · <span class="a">절댓값을 쓰는 까닭</span></h1>
+  <div class="under"></div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 만드는 것</div>
+    <ul>
+      <li><b>정리된 도시 표</b> — 위성 결측을 걸러 내고, 위도를 절댓값으로 바꾼 표</li>
+      <li><b>전처리 판단 기록</b> — 무엇을 왜 바꿨는지 근거와 함께</li>
+    </ul>
+  </div>
+
+  <h2>0. 지난 차시</h2>
+  <ul>
+    <li>산점도의 가로축으로 <b>절댓값 위도</b>를 편하게 썼습니다. 그런데 그 열은 <b>원래 데이터에 없던 열</b>입니다.</li>
+    <li>오늘 → 위성 데이터를 어떻게 <b>정리</b>해 그 열을 만들었는지, 그리고 <b>왜 절댓값을 쓰는지</b> 직접 다룹니다.</li>
+  </ul>
+
+  <h2>1. 위성 데이터의 빈칸 — -999 이야기</h2>
+  <div class="callout warn">
+    <div class="h">🕵️ 일사량은 위성이 잽니다</div>
+    <ul>
+      <li>도시별 일사량은 우주의 <b>기상 위성</b>이 땅에 닿는 햇빛을 재서 만든 값입니다.</li>
+      <li>구름이 너무 두껍거나 극지방이면 위성이 값을 <b>못 읽는 날</b>이 있습니다. 그런 칸에는 숫자 대신 <b>-999</b> 같은 표시가 남습니다.</li>
+      <li>-999를 <b>진짜 숫자로 착각</b>하면 평균이 엉망이 됩니다. "일사량이 -999?" 그런 햇빛은 없습니다. <b>빈칸(결측)이라는 신호</b>입니다.</li>
+    </ul>
+  </div>
+
+  <h2>2. 왜 절댓값 위도인가</h2>
+  <div class="callout warn">
+    <div class="h">🕵️ 남반구 위도는 음수입니다</div>
+    <ul>
+      <li>위도는 북반구가 <b>양수</b>(+), 남반구가 <b>음수</b>(−)입니다. 시드니는 <b>−33.9</b>, 케이프타운도 <b>−33.9</b>입니다.</li>
+      <li>하지만 햇빛의 세기는 <b>적도에서 얼마나 먼가</b>로 정해집니다. 남쪽 35도든 북쪽 35도든 받는 햇빛은 비슷합니다.</li>
+      <li>그래서 <b>부호를 지우고 거리만</b> 남깁니다 → <code>절댓값 위도 = |위도|</code>. 남·북 두 반구를 한 축에 겹쳐 놓는 것입니다.</li>
+    </ul>
+  </div>
+
+  <h2>3. 데이터 정리하기 (①②③)</h2>
+  <ul>
+    <li>정리 순서 = <b>① 결측(-999) 걸러 내기 → ② 위도를 절댓값으로 → ③ 쓸 열만 남기기</b></li>
+  </ul>
+  <div class="codewrap prompt"><span class="label">① 샘플 프롬프트</span><pre>도시 햇빛 데이터를 정리해 줘. 위성이 못 읽어서 -999로 표시된 칸은 빈 값으로 바꾸고,
+일사량이 빈 도시는 빼 줘. 그리고 위도는 남·북 부호를 지운 절댓값으로 바꿔서,
+도시·절댓값 위도·일사량 세 열만 남긴 표를 보여 줘.
+데이터는 여기야: https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv</pre></div>
+  <ul>
+    <li>여러분 화면이 이런 모습이면 성공입니다. 글자까지 같을 필요 없습니다.</li>
+  </ul>
+  <div class="codewrap code"><span class="label">② AI가 준 코드 예시</span><pre>import streamlit as st
+import pandas as pd
+
+st.title("🧹 위성 데이터 정리하기")
+
+url = "https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv"
+df = pd.read_csv(url)
+
+# ① 위성이 못 읽은 -999는 빈 값으로 → 일사량이 빈 도시는 빼기
+df = df.replace(-999, pd.NA)
+df = df.dropna(subset=["irradiance_kwh_m2_day"])
+
+# ② 위도의 남·북 부호를 지워 절댓값으로 (적도에서 떨어진 정도만 남김)
+df["abs_latitude"] = df["latitude"].abs()
+
+# ③ 분석에 쓸 세 열만 남기기
+clean = df[["city", "abs_latitude", "irradiance_kwh_m2_day"]]
+st.dataframe(clean)</pre></div>
+  <ul>
+    <li>정리된 표가 뜨면 → 세 박자대로 <b>③ 개선</b>으로 바뀐 점을 확인합니다.</li>
+  </ul>
+  <div class="codewrap improve"><span class="label">③ 프롬프트 개선 예시</span><pre>좋아! 정리 전과 후에 도시가 몇 개인지 숫자로 알려 주고,
+위도가 음수였던 남반구 도시가 절댓값으로 어떻게 바뀌었는지 예를 몇 개 보여 줘.</pre></div>
+
+  <div class="callout check">
+    <div class="h">✔️ 발견 (★) — 무엇이 달라졌나</div>
+    <ul>
+      <li>남반구 도시의 위도가 <b>음수에서 양수로</b> 바뀝니다. 시드니 −33.9 → <b>33.9</b>.</li>
+      <li>이 파일은 이미 -999가 없어 정리 전후 도시 수가 <b>36개 그대로</b>입니다. 그래도 코드는 <b>빈칸이 있을 때를 대비</b>해 걸러 냅니다.</li>
+      <li>절댓값으로 바꾸니 남·북 도시가 <b>한 축에 겹쳐</b>, 위도와 일사량의 관계를 한눈에 볼 수 있게 됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="callout tip">
+    <div class="h">💡 전처리는 조작이 아닙니다</div>
+    <ul>
+      <li>학생 질문 "데이터를 마음대로 바꿔도 되나요?"</li>
+      <li>핵심 = <b>"믿을 수 없는 값을 걸러 내는 것"과 "불리한 값을 빼는 것"은 다릅니다.</b></li>
+      <li>-999 제거는 <b>누가 봐도 잘못된 표시</b>를 없애는 것이고, 절댓값은 <b>물리적으로 같은 뜻</b>의 값을 한 기준으로 맞추는 것입니다. 그래서 정당합니다.</li>
+    </ul>
+  </div>
+
+  <div class="callout tip">
+    <div class="h">📝 수행평가 예고 — 전처리 판단 서술</div>
+    <ul>
+      <li>결측(-999)과 <b>변환(절댓값 위도)</b>을 <b>구분</b>해, 각각 왜 필요한지 적기</li>
+      <li>"왜 남·북 위도를 절댓값으로 겹쳐도 되는가"를 햇빛의 세기와 연결해 <b>내 말로</b> 설명하기</li>
+    </ul>
+  </div>
+
+  <h2>📚 오늘의 용어</h2>
+  <details class="glossary">
+    <summary>오늘 나온 낱말 6개 — 외울 필요 없습니다 · 잊으면 여기로</summary>
+    <div class="gin">
+    <table class="glossary-table">
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="term">전처리</td><td>분석 전에 데이터를 믿을 수 있게 고르고 다듬는 일</td></tr>
+      <tr><td class="term">결측</td><td>값이 비어 있는 것 — 위성이 못 읽은 날은 -999로 남기도 함</td></tr>
+      <tr><td class="term">-999(결측 표시)</td><td>숫자 대신 "값 없음"을 나타내려고 넣은 특별한 표시. 진짜 값이 아님</td></tr>
+      <tr><td class="term">절댓값</td><td>부호를 뗀 크기 — 위도의 남·북을 지우고 적도에서 떨어진 거리만 남김</td></tr>
+      <tr><td class="term">변환</td><td>값의 뜻은 지키면서 계산하기 좋은 형태로 바꾸는 일(위도 → 절댓값 위도)</td></tr>
+      <tr><td class="term">열 정리</td><td>분석에 쓸 열만 남기고 나머지를 덜어 내는 일</td></tr>
+    </table>
+    <p class="glossary-more"><a href="glossary.html">📚 전체 용어사전 보기 →</a></p>
+    </div>
+  </details>
+
+  <h2>🎒 오늘의 체크</h2>
+  <ul class="checklist">
+    <li>위성 일사량에 -999 같은 결측 표시가 왜 생기는지 안다</li>
+    <li>-999를 진짜 숫자로 착각하면 평균이 망가지는 이유를 설명할 수 있다</li>
+    <li>위도를 절댓값으로 바꾸는 까닭을 햇빛의 세기와 연결해 말할 수 있다</li>
+    <li>결측 제거와 변환을 구분하고, 왜 조작이 아닌지 내 말로 설명할 수 있다</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="lesson03.html"><div class="dir">← 이전</div><div class="tt">3차시 · 시각화 · 산점도에서 튀는 점 발견</div></a>
+    <a class="next" href="lesson05.html"><div class="dir">다음 →</div><div class="tt">5차시 · 모델링 · 직선을 긋다</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

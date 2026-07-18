@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6차시 · 평가와 한계 — 언제 믿을 수 있나 · 지구의 에너지 · 데이터 과학 당곡고</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">⚡</span> 데이터 과학 <span class="a">당곡고</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">6차시</span>
+  <h1>평가와 한계 — <span class="a">언제 믿을 수 있나</span></h1>
+  <div class="under"></div>
+  <div class="quote">
+    <div class="q">"좋은 분석은 '얼마나 맞나'보다 '언제 믿을 수 있나'를 먼저 묻는다."</div>
+    <span class="by">이 수업의 관통 원칙 — 한계가 곧 내용</span>
+  </div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 하는 것</div>
+    <ul>
+      <li><b>한계 진단표</b> — 위도 직선이 어디서 잘 맞고 어디서 빗나가는지 잔차로 확인하고, 어디까지 믿을지 적는다</li>
+    </ul>
+  </div>
+
+  <h2>0. 질문 하나</h2>
+  <ul>
+    <li>지난 차시에 만든 예측기는 "이 위도면 일사량 얼마"라고 <b>숫자를 내놓습니다</b>.</li>
+    <li>그런데 이 숫자를 <b>얼마나 믿어야 할까요?</b> 오늘은 이 하나만 다룹니다.</li>
+    <li>믿음의 크기를 <b>R²</b>와 <b>잔차</b> 두 가지로 확인합니다.</li>
+  </ul>
+
+  <h2>1. R² = 0.51 — 위도는 절반만 설명한다</h2>
+  <ul>
+    <li><b>R²</b>(결정계수) = 직선이 데이터를 얼마나 잘 설명하는지 나타내는 0~1 점수. 1에 가까울수록 잘 맞습니다.</li>
+    <li>이 위도 직선의 R²는 <b>0.51</b>입니다.</li>
+    <li>뜻: 도시마다 일사량이 다른 정도 중 <b>절반(약 51%)만</b> 위도로 설명됩니다. 나머지 <b>절반은</b> 위도로 설명되지 않습니다.</li>
+  </ul>
+  <table class="daymap">
+    <thead><tr><th>일사량이 다른 이유</th><th>직선이 설명하는 몫</th></tr></thead>
+    <tbody>
+      <tr><td>위도(적도에서 떨어진 정도)</td><td><b>약 51%</b> — 직선이 잡아 냄</td></tr>
+      <tr><td>그 밖의 것(아직 모름)</td><td><b>약 49%</b> — 직선 밖에 남음</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip">
+    <div class="h">💡 0.51은 나쁜 점수가 아닙니다</div>
+    <ul>
+      <li>자연 현상에서 <b>변수 하나로 절반을 설명</b>하면 꽤 강한 편입니다. 위도는 힘센 변수입니다.</li>
+      <li>다만 위도만으로는 <b>절반밖에</b> 못 봅니다. 나머지 절반이 어디에 있는지 찾는 것이 오늘의 일입니다.</li>
+    </ul>
+  </div>
+
+  <h2>2. 나머지 절반의 정체 — 잔차</h2>
+  <ul>
+    <li><b>잔차</b> = 실제 일사량 − 직선이 예측한 값. 직선에서 <b>얼마나 벗어났는지</b>를 도시마다 잰 값입니다.</li>
+    <li>잔차가 <b>양수</b>면 위도 대비 <b>더 강한</b> 곳, <b>음수</b>면 위도 대비 <b>더 약한</b> 곳입니다.</li>
+  </ul>
+  <table class="daymap">
+    <thead><tr><th>위도 대비 강한 곳(양의 잔차)</th><th>위도 대비 약한 곳(음의 잔차)</th></tr></thead>
+    <tbody>
+      <tr><td>아스완(사막) <b>+1.7</b></td><td>퀴토(적도·고산) <b>−1.9</b></td></tr>
+      <tr><td>리야드(사막) <b>+1.4</b></td><td>싱가포르(적도) <b>−1.3</b></td></tr>
+      <tr><td>로스앤젤레스(건조) <b>+1.3</b></td><td>마나우스(적도·우림) <b>−1.1</b></td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <div class="h">⚠️ 적도라고 최강이 아니다</div>
+    <ul>
+      <li>퀴토는 <b>적도</b>에 있지만 직선 예측보다 <b>1.9나 낮습니다.</b> 안데스 고산지대라 구름이 잦기 때문입니다.</li>
+      <li>아스완은 위도 24도인데도 직선보다 <b>1.7 높습니다.</b> 사막이라 맑은 날이 많기 때문입니다.</li>
+      <li>즉 <b>위도가 낮다고(적도라고) 무조건 일사량이 최강은 아닙니다.</b> 구름·고도가 판을 바꿉니다.</li>
+    </ul>
+  </div>
+
+  <h2>3. 나머지 절반을 만드는 것 — 구름과 고도</h2>
+  <ul>
+    <li>같은 위도라도 <b>하늘 상태</b>가 다르면 지면에 닿는 일사량이 달라집니다.</li>
+    <li><b>사막·건조 지역</b>(맑은 하늘)은 직선 위로, <b>적도 우림·고산 구름지대</b>는 직선 아래로 벗어납니다.</li>
+    <li>위도는 일사량의 <b>뼈대</b>를 잡고, 구름·고도는 그 위에 <b>살</b>을 붙입니다.</li>
+  </ul>
+  <div class="callout tip">
+    <div class="h">💡 잔차를 읽으면 원인이 보인다</div>
+    <ul>
+      <li>양의 잔차 도시(아스완·리야드·LA)에는 공통점이 있습니다 — <b>건조·맑음</b>.</li>
+      <li>음의 잔차 도시(퀴토·싱가포르·마나우스)에도 공통점이 있습니다 — <b>적도의 구름·수증기, 고산</b>.</li>
+      <li>잔차는 그냥 오차가 아니라, <b>다음에 넣어야 할 변수</b>를 알려 주는 실마리입니다.</li>
+    </ul>
+  </div>
+
+  <h2>4. 조건 바꿔 확인하기 (①③ 맛보기)</h2>
+  <ul>
+    <li>오늘은 코드보다 <b>판단</b>이 중심입니다. R²와 잔차를 화면에 띄워 어디서 빗나가는지 눈으로 봅니다.</li>
+  </ul>
+  <div class="codewrap prompt"><span class="label">① 샘플 프롬프트</span><pre>지난번 일사량 예측기에 점검 기능을 붙여 줘.
+- 화면에 R²(결정계수) 값을 카드로 크게 보여 주고, 이 값이 뭔지 한 줄로 설명해 줘.
+- 각 도시의 잔차(실제 값에서 직선 예측을 뺀 값)를 계산해서,
+  위도 대비 강한 도시와 약한 도시를 위·아래로 나눠 보여 줘.</pre></div>
+  <div class="codewrap improve"><span class="label">③ 프롬프트 개선 예시</span><pre>좋아, 이어서 고쳐 줘.
+- 적도(위도 0~10도)인데 직선보다 낮은 도시를 눈에 띄게 표시해 줘.
+- 잔차가 큰 도시 옆에 '사막인지, 구름 많은 곳인지' 메모를 적을 칸을 만들어 줘.</pre></div>
+  <div class="callout tip">
+    <div class="h">💡 그래서 답이 뭐냐고?</div>
+    <ul>
+      <li>적도에 가까울수록 햇빛은 대체로 강합니다. 단, <b>위도만으로는 절반</b>입니다.</li>
+      <li>정직한 답 = 숫자 하나가 아니라 <b>"위도는 절반, 나머지는 구름·고도"</b>라고 밝히는 것입니다.</li>
+    </ul>
+  </div>
+
+  <h2>🎒 오늘의 체크 &amp; 링크</h2>
+  <ul class="checklist">
+    <li>R²는 직선이 데이터를 얼마나 잘 설명하는지 나타내는 0~1 점수다</li>
+    <li>R²=0.51은 위도가 일사량 차이의 절반만 설명한다는 뜻이다</li>
+    <li>잔차는 실제 값에서 직선 예측을 뺀 값 — 위도 대비 강함·약함을 나타낸다</li>
+    <li>적도인데 낮은 곳(퀴토 −1.9)과 사막인데 높은 곳(아스완 +1.7)을 확인했다</li>
+    <li>나머지 절반은 구름·고도가 만든다 — 위도만 밝힌 답은 반쪽 답이다</li>
+  </ul>
+
+  <h2>📚 오늘의 용어</h2>
+  <details class="glossary">
+    <summary>오늘 나온 낱말 5개 — 외울 필요 없습니다 · 잊으면 여기로</summary>
+    <div class="gin">
+    <table class="glossary-table">
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="term">R²(결정계수)</td><td>직선이 데이터를 얼마나 잘 설명하는지 나타내는 0~1 점수</td></tr>
+      <tr><td class="term">잔차</td><td>실제 값에서 직선이 예측한 값을 뺀 것 — 직선에서 벗어난 정도</td></tr>
+      <tr><td class="term">양의 잔차</td><td>직선 예측보다 높은 경우 — 위도 대비 일사량이 강한 곳(사막 등)</td></tr>
+      <tr><td class="term">음의 잔차</td><td>직선 예측보다 낮은 경우 — 위도 대비 약한 곳(구름·고산 등)</td></tr>
+      <tr><td class="term">숨은 변수</td><td>직선에 안 들어갔지만 결과를 바꾸는 요인 — 여기선 구름·고도</td></tr>
+    </table>
+    <p class="glossary-more"><a href="glossary.html">📚 전체 용어사전 보기 →</a></p>
+    </div>
+  </details>
+
+  <div class="pager">
+    <a class="prev" href="lesson05.html"><div class="dir">← 이전</div><div class="tt">5차시 · 모델링(직선을 긋다)</div></a>
+    <a class="next" href="lesson07.html"><div class="dir">다음 →</div><div class="tt">7차시 · 배포(내 예측기를 인터넷에)</div></a>
+  </div>
+</main>
+</div>
+
+<footer class="foot">당곡고등학교 · 데이터 과학 · 지구의 에너지 · 학생용 교재</footer>
+<script src="assets/release.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>
