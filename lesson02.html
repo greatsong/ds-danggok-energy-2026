@@ -82,7 +82,7 @@
   <div class="callout tip">
     <div class="h">📦 오늘 쓸 데이터</div>
     <ul>
-      <li>파일 = <code>solar_by_latitude.csv</code> · 세계 <b>36개 도시</b>의 위도와 햇빛 세기 · 열 = <b>도시 · 위도 · 절댓값 위도 · 일사량</b></li>
+      <li>파일 = <code>solar_by_latitude.csv</code> · 세계 <b>35개 도시</b>의 위도와 햇빛 세기 · 열 = <b>도시 · 위도 · 절댓값 위도 · 일사량</b></li>
       <li>일사량 단위 = <b>kWh/m²/day</b>(하루 1㎡에 쏟아지는 햇빛 에너지) · 주소 = <a href="https://raw.githubusercontent.com/greatsong/modudata/main/data/solar_by_latitude.csv" target="_blank" rel="noopener"><code>solar_by_latitude.csv</code></a></li>
       <li>파일 = <code>energy_countries.csv</code> · 세계 <b>195개국</b>(2024년)의 전기 생산과 전원 믹스 · 주소 = <a href="https://raw.githubusercontent.com/greatsong/modudata/main/data/energy_countries.csv" target="_blank" rel="noopener"><code>energy_countries.csv</code></a></li>
     </ul>
@@ -153,7 +153,7 @@ st.dataframe(c.describe())</pre></div>
   <div class="callout warn">
     <div class="h">🔎 오늘의 발견 — 두 표의 크기와 단위</div>
     <ul>
-      <li>도시 햇빛 표는 <b>36개 도시</b>, 나라 에너지 표는 <b>195개국</b>. 크기가 다릅니다.</li>
+      <li>도시 햇빛 표는 <b>35개 도시</b>, 나라 에너지 표는 <b>195개국</b>. 크기가 다릅니다.</li>
       <li>일사량은 <b>kWh/m²/day</b>라는 단위가 붙습니다. 단위를 모르면 숫자 <b>5.2</b>가 큰지 작은지 알 수 없습니다.</li>
       <li>"이 숫자가 무엇을 재는 값이지?" → 단위와 열 이름을 먼저 확인하는 습관이 감식의 출발점입니다.</li>
     </ul>
@@ -165,7 +165,7 @@ st.dataframe(c.describe())</pre></div>
     <thead><tr><th>숫자</th><th>개념으로 읽으면</th></tr></thead>
     <tbody>
       <tr><td><b>14 TWh와 158 TWh</b></td><td>전기 생산량의 중앙값과 평균. 열 배 넘게 벌어진 것은 <b>값이 한쪽으로 길게 늘어졌다</b>는 신호다. 평균은 큰 값 몇에 끌려가고, 중앙값은 자리를 지킨다</td></tr>
-      <tr><td><b>36과 195</b></td><td>두 표의 크기이자 <b>표본의 범위</b>. 도시 표는 위도 관계를 보려고 고른 36개, 나라 표는 195개국 전체 — 목적이 다르면 표의 범위도 달라진다</td></tr>
+      <tr><td><b>36과 195</b></td><td>두 표의 크기이자 <b>표본의 범위</b>. 도시 표는 위도 관계를 보려고 고른 35개, 나라 표는 195개국 전체 — 목적이 다르면 표의 범위도 달라진다</td></tr>
       <tr><td><b>5.2 kWh/m²/day</b></td><td>단위가 붙어야 뜻이 생기는 숫자. 사막 6 이상, 흐린 고산 4 근처와 견주어야 비로소 "가운데쯤"이라고 읽을 수 있다</td></tr>
     </tbody>
   </table>

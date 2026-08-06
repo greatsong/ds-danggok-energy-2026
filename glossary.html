@@ -40,7 +40,7 @@
     <tr><td class="term">바이브 코딩</td><td>코드는 AI가 짜고, 사람은 자연어로 주문하고 결과를 판단하는 방식</td></tr>
     <tr><td class="term">①②③ 리듬</td><td>샘플 프롬프트 → AI가 준 코드 → 프롬프트 개선의 세 박자</td></tr>
     <tr><td class="term">프롬프트</td><td>AI에게 시키는 자연어 주문 문장</td></tr>
-    <tr><td class="term">solar_by_latitude.csv</td><td>세계 36개 도시의 위도와 햇빛 세기(일사량)가 담긴 표 파일</td></tr>
+    <tr><td class="term">solar_by_latitude.csv</td><td>세계 35개 도시의 위도와 햇빛 세기(일사량)가 담긴 표 파일</td></tr>
   </table>
 
   <h2 id="l02"><a href="lesson02.html">2차시 · 데이터 만나기 · 표를 보는 눈</a></h2>
@@ -81,7 +81,7 @@
     <tr><td class="term">회귀</td><td>점들 사이로 가장 잘 맞는 직선을 그어 숫자를 예측하는 방법</td></tr>
     <tr><td class="term">선형회귀</td><td>직선 하나로 관계를 나타내는 가장 기본적인 회귀</td></tr>
     <tr><td class="term">학습(model.fit)</td><td>데이터를 보고 가장 잘 맞는 직선을 컴퓨터가 스스로 찾는 과정</td></tr>
-    <tr><td class="term">기울기</td><td>직선이 얼마나 가파른지 — 여기선 '절댓값 위도가 1도 오를 때 일사량이 얼마나 주는가'(약 -0.046)</td></tr>
+    <tr><td class="term">기울기</td><td>직선이 얼마나 가파른지 — 여기선 '절댓값 위도가 1도 오를 때 일사량이 얼마나 주는가'(약 -0.0433)</td></tr>
     <tr><td class="term">예측(model.predict)</td><td>학습한 직선에 새 위도를 넣어 일사량을 뽑는 일</td></tr>
     <tr><td class="term">외삽</td><td>데이터가 없는 범위까지 직선을 늘여 예측하는 것 — 조심</td></tr>
   </table>
@@ -89,7 +89,7 @@
   <h2 id="l06"><a href="lesson06.html">6차시 · 평가와 한계 — 언제 믿을 수 있나</a></h2>
   <table class="glossary-table">
     <tr><th>용어</th><th>뜻</th></tr>
-    <tr><td class="term">R²(결정계수)</td><td>직선이 데이터를 얼마나 잘 설명하는지 나타내는 0~1 점수(여기선 0.51)</td></tr>
+    <tr><td class="term">R²(결정계수)</td><td>직선이 데이터를 얼마나 잘 설명하는지 나타내는 0~1 점수(여기선 0.47)</td></tr>
     <tr><td class="term">잔차</td><td>실제 일사량과 직선 예측의 차이 — 직선이 설명하지 못한 몫</td></tr>
     <tr><td class="term">설명력</td><td>위도가 일사량 변동의 몇 %를 설명하는가(약 51%)</td></tr>
     <tr><td class="term">숨은 변수</td><td>위도만으로 잡히지 않는 요인(구름·고도) — 퀴토·마나우스가 그 예</td></tr>

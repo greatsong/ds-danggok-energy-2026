@@ -25,7 +25,7 @@
 
   <div class="callout say">
     <div class="h">🎙️ 이 수업의 톤</div>
-    <p>“코드는 AI가 짜고, 학생은 데이터를 확인하고 판단한다.” 채점 대상은 코드가 아니라 <b>질문 설정·데이터 감식·결과 해석·한계 인식</b> 네 가지 판단입니다. 모델이 잘 맞는 순간보다 <b>언제 믿을 수 있나를 따지는 순간</b>(위도가 절반만 설명 R²=0.51, 정확도만 보면 놓치는 것)이 수업의 중심입니다.</p>
+    <p>“코드는 AI가 짜고, 학생은 데이터를 확인하고 판단한다.” 채점 대상은 코드가 아니라 <b>질문 설정·데이터 감식·결과 해석·한계 인식</b> 네 가지 판단입니다. 모델이 잘 맞는 순간보다 <b>언제 믿을 수 있나를 따지는 순간</b>(위도가 절반만 설명 R²=0.47, 정확도만 보면 놓치는 것)이 수업의 중심입니다.</p>
   </div>
 
   <h2>📖 교사용 차시 진행안</h2>
@@ -35,8 +35,8 @@
     <a class="linkcard" href="lesson02.html"><div class="n">회귀 · 2차시</div><div class="tt">데이터 만나기 · 표를 보는 눈</div><div class="d">두 표 요약 · 단위 kWh/m²/day · 지도서 2장</div></a>
     <a class="linkcard" href="lesson03.html"><div class="n">회귀 · 3차시</div><div class="tt">시각화 · 산점도에서 튀는 점 발견</div><div class="d">위도–일사량 · 적도인데 낮은 퀴토 · 지도서 2장</div></a>
     <a class="linkcard" href="lesson04.html"><div class="n">회귀 · 4차시</div><div class="tt">전처리 · 절댓값을 쓰는 까닭</div><div class="d">위성 -999·절댓값 위도 · 지도서 3장 <b>생략금지</b></div></a>
-    <a class="linkcard" href="lesson05.html"><div class="n">회귀 · 5차시</div><div class="tt">모델링 · 직선을 긋다</div><div class="d">model.fit·기울기 -0.046 · 지도서 4장</div></a>
-    <a class="linkcard" href="lesson06.html"><div class="n">회귀 · 6차시</div><div class="tt">평가와 한계 — 언제 믿을 수 있나</div><div class="d">위도는 절반만 설명 R²=0.51·잔차 · 지도서 4·5장 <b>생략금지</b></div></a>
+    <a class="linkcard" href="lesson05.html"><div class="n">회귀 · 5차시</div><div class="tt">모델링 · 직선을 긋다</div><div class="d">model.fit·기울기 -0.0433 · 지도서 4장</div></a>
+    <a class="linkcard" href="lesson06.html"><div class="n">회귀 · 6차시</div><div class="tt">평가와 한계 — 언제 믿을 수 있나</div><div class="d">위도는 절반만 설명 R²=0.47·잔차 · 지도서 4·5장 <b>생략금지</b></div></a>
     <a class="linkcard" href="lesson07.html"><div class="n">회귀 · 7차시</div><div class="tt">배포 · 내 예측기를 인터넷에</div><div class="d">스트림릿 배포·상호 검증 · 지도서 5장</div></a>
     <a class="linkcard" href="lesson08.html"><div class="n">회귀 · 8차시</div><div class="tt">정리 · 잠재량과 실제 발전</div><div class="d">상관≠인과·잠재량≠발전 · 지도서 9장</div></a>
     <a class="linkcard" href="lesson09.html"><div class="n">분류 · 9차시</div><div class="tt">재생 우세국 · 첫 모델</div><div class="d">규모특징 첫 RF 연출 · 지도서 6장</div></a>
@@ -56,8 +56,8 @@
     <tr><td>2</td><td>도시 36 · 국가 195 · 일사량 단위</td><td>두 표 첫 인상 메모</td></tr>
     <tr><td>3</td><td>적도인데 낮은 퀴토(고도·구름)</td><td>튀는 점 2곳 기록</td></tr>
     <tr><td><b>4</b></td><td><b>위성 결측(-999)·절댓값 위도</b></td><td>전처리 판단 서술(수행) · <b>생략금지</b></td></tr>
-    <tr><td>5</td><td>model.fit 한 줄이 학습(기울기 -0.046)</td><td>위도 슬라이더 예측기 초안</td></tr>
-    <tr><td><b>6</b></td><td><b>위도는 절반만 설명(R²=0.51)·나머지는 잔차</b></td><td>한계 서술(수행) · 지필 최대 공급 · <b>생략금지</b></td></tr>
+    <tr><td>5</td><td>model.fit 한 줄이 학습(기울기 -0.0433)</td><td>위도 슬라이더 예측기 초안</td></tr>
+    <tr><td><b>6</b></td><td><b>위도는 절반만 설명(R²=0.47)·나머지는 잔차</b></td><td>한계 서술(수행) · 지필 최대 공급 · <b>생략금지</b></td></tr>
     <tr><td>7</td><td>내 예측기가 주소를 얻는다</td><td>일사량 예측기 배포 URL(갤러리 첫 증빙)</td></tr>
     <tr><td>8</td><td>잠재량과 실제 발전은 다르다</td><td>상관·인과 메모 + 내 질문 확정</td></tr>
     <tr><td>9</td><td>재생 우세국 첫 분류(규모 특징)</td><td>재생 우세 분류 초안</td></tr>
